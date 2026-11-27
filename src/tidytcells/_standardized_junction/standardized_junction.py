@@ -92,7 +92,11 @@ class JunctionStandardizer:
         allele_field_subset = ["FR3-IMGT", "V-REGION"] if gene == "V" else ["J-MOTIF", "J-REGION"]
 
         gene_name, allele_designation = allele_symbol.split("*")
-        allele_data = self.allele_tree.get(gene_name, {}).get(allele_designation)
+        allele_data = self.allele_tree.get(gene_name, {}).get(allele_designation, {})
+
+        if len(allele_data) == 0:
+            return None
+
         allele_data =  {field: allele_data[field] for field in allele_field_subset if field in allele_data}
 
         if gene == "V":
