@@ -543,7 +543,10 @@ def get_best_v_alignment_for_region(
     best_offsets = []
     best_score = -1
 
-    for v_offset in range(v_conserved_idx_neg - len(seq) + 1, 0):
+    min_offset_v_region = -len(v_region)
+    min_offset_anchor = v_conserved_idx_neg - len(seq) + 1
+
+    for v_offset in range(max(min_offset_v_region, min_offset_anchor), 0):
         if v_anchor_is_valid(
             seq,
             v_region,
