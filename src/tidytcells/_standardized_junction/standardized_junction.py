@@ -219,7 +219,7 @@ class JunctionStandardizer:
         best_score = (
             -1 if len(best_alignments_orig) == 0 else best_alignments_orig[0]["score"]
         )
-        corrected_seq = "C" + self.orig_seq[1:]
+        corrected_seq = "C" + self.corrected_seq[1:]
 
         min_v_score = MIN_ALIGNMENT_SCORES[self.locus[0:2]]
         mismatch_penalty = MISMATCH_PENALTY[self.locus[0:2]]
