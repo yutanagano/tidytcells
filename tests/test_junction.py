@@ -190,7 +190,127 @@ class Teststandardize:
         assert "resource" in result.germline_database
         assert "version" in result.germline_database
 
-        config.reset_receptor_database()
+        config.reset_receptor_database()\
+
+    @pytest.mark.parametrize(
+        ("seq", "j_symbol", "v_symbol", "locus", "species", "expected"),
+        (
+            (
+                "SEPRPVAG",
+                None,
+                None,
+                "TR",
+                "homosapiens",
+                [
+                    "CASSEPRPVAGKSTF",
+                    "CASSEPRPVAGTALIF",
+                    "CASSEPRPVAGNNRKLIW",
+                    "CASSEPRPVAGSYQLTF",
+                    "CASSEPRPVAGNKLTF",
+                    "CASSEPRPVAGNMLTF",
+                    "CAISEPRPVAGKSTF",
+                    "CAISEPRPVAGTALIF",
+                    "CAISEPRPVAGNNRKLIW",
+                    "CAISEPRPVAGSYQLTF",
+                    "CAISEPRPVAGNKLTF",
+                    "CAISEPRPVAGNMLTF",
+                    "CALSEPRPVAGKSTF",
+                    "CALSEPRPVAGTALIF",
+                    "CALSEPRPVAGNNRKLIW",
+                    "CALSEPRPVAGSYQLTF",
+                    "CALSEPRPVAGNKLTF",
+                    "CALSEPRPVAGNMLTF",
+                ],
+            ),
+            (
+                "WASSEPRPVAG",
+                None,
+                None,
+                "TR",
+                "homosapiens",
+                [
+                    "CASSEPRPVAGKSTF",
+                    "CASSEPRPVAGTALIF",
+                    "CASSEPRPVAGNNRKLIW",
+                    "CASSEPRPVAGSYQLTF",
+                    "CASSEPRPVAGNKLTF",
+                    "CASSEPRPVAGNMLTF",
+                ],
+            ),  # C corrected, V resolved, J ambiguous
+            (
+                "SEPRPVAGKSTL",
+                None,
+                None,
+                "TR",
+                "homosapiens",
+                [
+                    "CASSEPRPVAGKSTF",
+                    "CAISEPRPVAGKSTF",
+                    "CALSEPRPVAGKSTF",
+                ],
+            ),  # F corrected, J resolved, V ambiguous
+            (
+                    "YFCASSEPRPVAG",
+                    None,
+                    None,
+                    "TR",
+                    "homosapiens",
+                    [
+                        "CASSEPRPVAGKSTF",
+                        "CASSEPRPVAGTALIF",
+                        "CASSEPRPVAGNNRKLIW",
+                        "CASSEPRPVAGSYQLTF",
+                        "CASSEPRPVAGNKLTF",
+                        "CASSEPRPVAGNMLTF",
+                    ],
+            ),  # V side trimmed (YF), J ambiguous
+            (
+                    "SEPRPVAGKSTFGDG",
+                    None,
+                    None,
+                    "TR",
+                    "homosapiens",
+                    [
+                        "CASSEPRPVAGKSTF",
+                        "CAISEPRPVAGKSTF",
+                        "CALSEPRPVAGKSTF",
+                    ],
+            ),  # J side trimmed (GDG), V ambiguous
+            (
+                    "SEPRPVAG",
+                    None,
+                    "TRBV10-1",
+                    "TR",
+                    "homosapiens",
+                    [
+                        "CASSEPRPVAGKSTF",
+                        "CASSEPRPVAGTALIF",
+                        "CASSEPRPVAGNNRKLIW",
+                        "CASSEPRPVAGSYQLTF",
+                        "CASSEPRPVAGNKLTF",
+                        "CASSEPRPVAGNMLTF",
+                    ],
+            ),  # V resolved by reconstructing CAS, J ambiguous
+        ),
+    )
+    def test_ambiguous(self, seq, j_symbol, v_symbol, locus, species, expected):
+        result = junction.standardize(
+            seq=seq,
+            j_symbol=j_symbol,
+            v_symbol=v_symbol,
+            species=species,
+            locus=locus,
+            allow_c_correction=True,
+            allow_fw_correction=True,
+            max_v_reconstruction=3,
+            max_j_reconstruction=8,
+            enforce_functional_j=True,
+        )
+
+        assert not result.is_standardized
+        assert result.junction is None
+        assert "reconstruction ambiguous" in result.error
+        assert sorted(result.ambiguous_junctions) == sorted(expected)
 
     @pytest.mark.parametrize(
         ("seq", "j_symbol", "v_symbol", "locus", "species", "expected"),
