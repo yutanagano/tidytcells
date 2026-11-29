@@ -11,6 +11,7 @@ class Junction:
         original_input: str,
         error: str | None,
         corrected_junction: str | None = None,
+        ambiguous_junctions: list | None = None,
         species: str | None = None,
         j_gene_match: str | None = None,
         v_gene_match: str | None = None,
@@ -21,6 +22,7 @@ class Junction:
         self._original_input = original_input
         self._error = error
         self._corrected_junction = corrected_junction
+        self._ambiguous_junctions = ambiguous_junctions
         self._species = species
         self._j_gene_match = j_gene_match
         self._v_gene_match = v_gene_match
@@ -75,6 +77,15 @@ class Junction:
                 and len(self._corrected_junction) > 2
             ):
                 return self._corrected_junction[1:-1]
+
+    @property
+    def ambiguous_junctions(self) -> list[str] | None:
+        """
+        All candidate junctions, only if standardization failed solely due to V and/or J side
+        reconstruction being ambiguous, otherwise ``None``.
+        """
+        if not self.is_standardized:
+            return self._ambiguous_junctions
 
     @property
     def species(self) -> str | None:

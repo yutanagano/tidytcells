@@ -51,19 +51,25 @@ class JunctionStandardizer:
         self.correction_j_score = None
         self.correction_v_score = None
 
+        self.ambiguous_j_seqs = None
+        self.ambiguous_v_seqs = None
+        self.v_input_seq = None
+        self.ambiguous_junctions = None
+
         self.reasons_invalid = []
         self._resolve_juncton()
 
         self.result = Junction(
-            self.orig_seq,
-            self.get_reason_why_invalid(),
-            self.corrected_seq,
-            self.species,
-            self.correction_j_genes,
-            self.correction_v_genes,
-            self.correction_j_score,
-            self.correction_v_score,
-            self.germline_database,
+            original_input=self.orig_seq,
+            error=self.get_reason_why_invalid(),
+            corrected_junction=self.corrected_seq,
+            ambiguous_junctions=self.ambiguous_junctions,
+            species=self.species,
+            j_gene_match=self.correction_j_genes,
+            v_gene_match=self.correction_v_genes,
+            j_gene_score=self.correction_j_score,
+            v_gene_score=self.correction_v_score,
+            germline_database=self.germline_database,
         )
 
     def _resolve_juncton(self) -> None:
@@ -87,6 +93,45 @@ class JunctionStandardizer:
 
         if len(self.corrected_seq) < 6:
             self.reasons_invalid.append("Junction too short")
+
+        self._resolve_ambiguous_junctions()
+
+    def _resolve_ambiguous_junctions(self) -> None:
+        """
+        Computes all possible ambiguous junctions if either V, J or both sides had ambiguous alignments.
+        Ambiguous junctions are only set if ambiguity is the *only* reason for failure.
+        """
+        if self.ambiguous_j_seqs is None and self.ambiguous_v_seqs is None:
+            return
+
+        if not all("reconstruction ambiguous" in r for r in self.reasons_invalid):
+            return
+
+        if self.ambiguous_j_seqs is not None:
+            j_seqs = self.ambiguous_j_seqs
+        elif self.v_input_seq is not None:
+            j_seqs = [self.v_input_seq]
+        else:
+            j_seqs = [self.corrected_seq]
+
+        if self.ambiguous_v_seqs is not None:
+            v_edits = [self._get_v_edit(s, self.v_input_seq) for s in self.ambiguous_v_seqs]
+        elif self.v_input_seq is not None:
+            v_edits = [self._get_v_edit(self.corrected_seq, self.v_input_seq)]
+        else:
+            v_edits = [("", 0)]
+
+        self.ambiguous_junctions = sorted(
+            {prefix + j_seq[n_trim:] for j_seq in j_seqs for prefix, n_trim in v_edits}
+        )
+
+    @staticmethod
+    def _get_v_edit(new_seq: str, old_seq: str) -> tuple[str, int]:
+        """The V side change as (added prefix, number of trimmed residues)."""
+        if new_seq.endswith(old_seq):
+            return new_seq[: len(new_seq) - len(old_seq)], 0
+
+        return "", len(old_seq) - len(new_seq)
 
     def _get_allele_data(self, allele_symbol: str, gene: str) -> dict | None:
         allele_field_subset = ["FR3-IMGT", "V-REGION"] if gene == "V" else ["J-MOTIF", "J-REGION"]
@@ -409,6 +454,7 @@ class JunctionStandardizer:
             return seq, None
 
         if len(corrected_seqs) > 1:
+            self.ambiguous_j_seqs = sorted(corrected_seqs)
             self.reasons_invalid.append(
                 f"J side reconstruction ambiguous: {corrected_seqs}"
             )
@@ -428,6 +474,7 @@ class JunctionStandardizer:
           1. There exists an alignment matching the sequence perfectly (no correction) or
           2. An unambiguous correction can be determined (no disagreement between alignments)
         """
+        self.v_input_seq = seq
         corrected_seq_with_v_gene = []
         alignment_too_long = []
 
@@ -486,6 +533,7 @@ class JunctionStandardizer:
             return seq, None
 
         if len(corrected_seqs) > 1:
+            self.ambiguous_v_seqs = sorted(corrected_seqs)
             self.reasons_invalid.append(
                 f"V side reconstruction ambiguous: {corrected_seqs}"
             )
