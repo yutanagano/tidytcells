@@ -324,6 +324,8 @@ class Teststandardize:
             ),
             ("ASSIRSNEKL", None, "TRBV19", "TRB", "homosapiens", "CASSIRSNEKLFF"),
             ("ASSSRSTGEL", None, "TRBV19", "TRB", "homosapiens", "CASSSRSTGELFF"),
+            ("WASSPGVFGANVLTL", None, None, "TR", "homosapiens", "CASSPGVFGANVLTF"),
+            ("WASSEPRPVAGKSTL", None, None, "TR", "homosapiens", "CASSEPRPVAGKSTF"),
         ),
     )
     def test_various_examples(self, seq, j_symbol, v_symbol, locus, species, expected):
