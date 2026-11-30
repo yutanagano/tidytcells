@@ -54,6 +54,12 @@ class Junction:
         return self.error is None
 
     @property
+    def is_ambiguous(self) -> bool:
+        """``True`` if the standardization was ambiguous, ``False`` otherwise.
+        If ``True``, all junctions can be retrieved with `ambiguous_junctions`."""
+        return self.ambiguous_junctions is not None
+
+    @property
     def attempted_fix(self) -> str | None:
         """
         The best attempt at fixing the input sequence, only of standardization failed,
