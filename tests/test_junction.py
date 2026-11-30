@@ -309,6 +309,7 @@ class Teststandardize:
 
         assert not result.is_standardized
         assert result.junction is None
+        assert result.is_ambiguous
         assert "reconstruction ambiguous" in result.error
         assert sorted(result.ambiguous_junctions) == sorted(expected)
 
@@ -470,6 +471,7 @@ class Teststandardize:
             assert result.is_standardized
             assert result.error is None
             assert str(result) == expected
+            assert not result.is_ambiguous
 
             if j_symbol is not None:
                 assert j_symbol in result.j_gene_match
