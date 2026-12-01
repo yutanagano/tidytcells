@@ -1,3 +1,16 @@
+import re
+import logging
+
+logger = logging.getLogger(__name__)
+
+HUMAN_ALPHA_MATCHING_REGEX = re.compile(r"HLA-([ABCEFG]|D[PQR]A)")
+HUMAN_BETA_MATCHING_REGEX = re.compile(r"HLA-D[PQR]B|B2M")
+
+HUMAN_CLASS_1_MATCHING_REGEX = re.compile(r"HLA-[ABCEFG]|B2M")
+HUMAN_CLASS_2_MATCHING_REGEX = re.compile(r"HLA-D[PQR][AB]")
+
+
+
 class MhGene:
     """
     A wrapper object for the MH gene.
@@ -149,3 +162,36 @@ class MhGene:
         The MH database (``"IPD"`` or ``"MRO"``) used to validate the symbol.
         """
         return self._mh_database
+
+    def get_chain(self, log_failures=True) -> str | None:
+        if self.species != "homosapiens":
+            raise NotImplementedError("get_chain is only implemented for homosapiens")
+
+        if self.is_standardized:
+            if HUMAN_ALPHA_MATCHING_REGEX.match(self.gene):
+                return "alpha"
+
+            if HUMAN_BETA_MATCHING_REGEX.match(self.gene):
+                return "beta"
+
+            if log_failures:
+                logger.warning(f"Chain for {self.symbol} unknown.")
+
+        return None
+
+    def get_class(self, log_failures=True) -> str | None:
+        if self.species != "homosapiens":
+            raise NotImplementedError("get_chain is only implemented for homosapiens")
+
+        if self.is_standardized:
+            if HUMAN_CLASS_1_MATCHING_REGEX.match(self.gene):
+                return 1
+
+            if HUMAN_CLASS_2_MATCHING_REGEX.match(self.gene):
+                return 2
+
+            if log_failures:
+                logger.warning(f"Class for {self.symbol} unknown.")
+
+        return None
+
