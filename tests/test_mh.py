@@ -703,3 +703,95 @@ class TestQuery:
         assert len(result) == 10
         assert "HLA-DRA" in result
         config.reset_mh_database()
+
+
+class TestGetChain:
+    @pytest.mark.parametrize(
+        ("symbol", "database", "expected"),
+        (
+            ("HLA-A", "IPD", "alpha"),
+            ("HLA-A", "MRO", "alpha"),
+            ("HLA-B", "IPD", "alpha"),
+            ("HLA-B", "MRO", "alpha"),
+            ("HLA-C", "IPD", "alpha"),
+            ("HLA-C", "MRO", "alpha"),
+            ("HLA-DPA1", "IPD", "alpha"),
+            ("HLA-DPA1", "MRO", "alpha"),
+            ("HLA-DQA2", "IPD", "alpha"),
+            ("HLA-DQA2", "MRO", None),
+            ("HLA-DRA", "IPD", "alpha"),
+            ("HLA-DRA", "MRO", "alpha"),
+            ("HLA-E", "IPD", "alpha"),
+            ("HLA-E", "MRO", "alpha"),
+            ("HLA-F", "IPD", "alpha"),
+            ("HLA-F", "MRO", "alpha"),
+            ("HLA-G", "IPD", "alpha"),
+            ("HLA-G", "MRO", "alpha"),
+            ("HLA-DPB2", "IPD", "beta"),
+            ("HLA-DPB2", "MRO", None),
+            ("HLA-DQB1", "IPD", "beta"),
+            ("HLA-DQB1", "MRO", "beta"),
+            ("HLA-DRB3", "IPD", "beta"),
+            ("HLA-DRB3", "MRO", "beta"),
+            ("B2M", "IPD", "beta"),
+            ("B2M", "MRO", "beta"),
+        ),
+    )
+    def test_get_chain(self, symbol, database, expected):
+        config.set_mh_database(database)
+        result = mh.standardize(symbol=symbol).get_chain()
+
+        assert result == expected
+        config.reset_mh_database()
+
+    @pytest.mark.parametrize("symbol", ("foo", "HLA", "0"))
+    def test_no_result_unrecognised_gene_names(self, symbol, caplog):
+        result =  mh.standardize(symbol=symbol).get_chain()
+        assert "Unrecognized gene" in caplog.text
+        assert result == None
+
+
+class TestGetClass:
+    @pytest.mark.parametrize(
+        ("symbol", "database", "expected"),
+        (
+            ("HLA-A", "IPD", 1),
+            ("HLA-A", "MRO", 1),
+            ("HLA-B", "IPD", 1),
+            ("HLA-B", "MRO", 1),
+            ("HLA-C", "IPD", 1),
+            ("HLA-C", "MRO", 1),
+            ("HLA-DPA1", "IPD", 2),
+            ("HLA-DPA1", "MRO", 2),
+            ("HLA-DQA2", "IPD", 2),
+            ("HLA-DQA2", "MRO", None), # does not exist in MRO
+            ("HLA-DRA", "IPD", 2),
+            ("HLA-DRA", "MRO", 2),
+            ("HLA-DPB2", "IPD", 2),
+            ("HLA-DPB2", "MRO", None),
+            ("HLA-DQB1", "IPD", 2),
+            ("HLA-DQB1", "MRO", 2),
+            ("HLA-DRB3", "IPD", 2),
+            ("HLA-DRB3", "MRO", 2),
+            ("HLA-E", "IPD", 1),
+            ("HLA-E", "MRO", 1),
+            ("HLA-F", "IPD", 1),
+            ("HLA-F", "MRO", 1),
+            ("HLA-G", "IPD", 1),
+            ("HLA-G", "MRO", 1),
+            ("B2M", "IPD", 1),
+            ("B2M", "MRO", 1),
+        ),
+    )
+    def test_get_class(self, symbol, database, expected):
+        config.set_mh_database(database)
+        result = mh.standardize(symbol=symbol).get_class()
+
+        assert result == expected
+        config.reset_mh_database()
+
+    @pytest.mark.parametrize("symbol", ("foo", "HLA", "0"))
+    def test_no_result_unrecognised_gene_names(self, symbol, caplog):
+        result = mh.standardize(symbol=symbol).get_class()
+        assert "Unrecognized gene" in caplog.text
+        assert result == None
