@@ -164,6 +164,25 @@ class MhGene:
         return self._mh_database
 
     def get_chain(self, log_failures=True) -> str | None:
+        """
+        Given a standardized MH gene / allele symbol, detect whether it codes
+        for an alpha chain, beta chain, or beta-2 microglobulin (B2M) molecule.
+
+        This is only implemented for HLA (*Homo sapiens*), and not MH from other
+        species.
+
+        Parameters
+        ----------
+        log_failures
+            Report standardization failures through logging (at level ``WARNING``).
+            Defaults to ``True``.
+
+        Returns
+        -------
+        str | None
+            ``'alpha'`` or ``'beta'`` if `symbol` is recognised and its chain is known,
+            else ``None``.
+        """
         if self.species != "homosapiens":
             raise NotImplementedError("get_chain is only implemented for homosapiens")
 
@@ -179,7 +198,26 @@ class MhGene:
 
         return None
 
-    def get_class(self, log_failures=True) -> str | None:
+    def get_class(self, log_failures=True) -> int | None:
+        """
+        Given a standardized MH gene / allele symbol, detect whether it
+        comprises a class I (MH1) or II (MH2) receptor.
+
+        This is only implemented for HLA (*Homo sapiens*), and not MH from other
+        species.
+
+        Parameters
+        ----------
+        log_failures
+            Report standardization failures through logging (at level ``WARNING``).
+            Defaults to ``True``.
+
+        Returns
+        -------
+        int | None
+            ``1`` or ``2`` if `symbol` is recognised and its chain is known,
+            else ``None``.
+        """
         if self.species != "homosapiens":
             raise NotImplementedError("get_chain is only implemented for homosapiens")
 
