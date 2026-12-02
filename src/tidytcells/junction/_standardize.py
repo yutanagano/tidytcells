@@ -389,6 +389,11 @@ def standardize(
                 original_input, f"Not a valid amino acid sequence, found: {char}"
             )
 
+    if len(seq) == 0:
+        if log_failures:
+            logger.warning("Empty sequence input")
+        return Junction(original_input, "Empty sequence input")
+
     if locus[0:2] == "TR":
         registry = TR_SYMBOLS_BY_SP_DB
     elif locus[0:2] == "IG":
