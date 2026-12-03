@@ -15,8 +15,8 @@ class Junction:
         species: str | None = None,
         j_gene_match: str | None = None,
         v_gene_match: str | None = None,
-        j_gene_score: int | None = None,
-        v_gene_score: int | None = None,
+        j_gene_score: float | None = None,
+        v_gene_score: float | None = None,
         germline_database: dict | None = None,
     ) -> None:
         self._original_input = original_input
@@ -62,7 +62,7 @@ class Junction:
     @property
     def attempted_fix(self) -> str | None:
         """
-        The best attempt at fixing the input sequence, only of standardization failed,
+        The best attempt at fixing the input sequence, only if standardization failed,
         if the standardization was a success this returns ``None``.
         """
         if not self.is_standardized:
@@ -106,26 +106,26 @@ class Junction:
         return self._j_gene_match
 
     @property
-    def j_score(self) -> str | None:
-        """The J gene match score"""
+    def j_score(self) -> float | None:
+        """The alignment score of the best matching J gene(s)."""
         return self._j_gene_score
 
     @property
     def v_gene_match(self) -> str | None:
-        """The closest matching Vgene(s) that were used to validate or reconstruct the CDR3 junction.
+        """The closest matching V gene(s) that were used to validate or reconstruct the CDR3 junction.
         If multiple V genes have an identical matching score, the returned gene names will be separated by ', '.
         """
         return self._v_gene_match
 
     @property
-    def v_score(self) -> str | None:
-        """The J gene match score"""
+    def v_score(self) -> float | None:
+        """The alignment score of the best matching V gene(s)."""
         return self._v_gene_score
 
     @property
     def germline_database(self) -> dict | None:
         """
-        The germline database that was used to standardize this receptor gene.
+        The germline database that was used to standardize this junction.
         The return value will contain a dictionary specifying the source (``"IMGT"`` / ``"OGRDB"``), resource and version number.
         """
         return self._germline_database
