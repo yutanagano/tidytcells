@@ -69,8 +69,8 @@ False
 'TRBV1'
 
 Results objects also provide useful result-specific properties and utility functions.
-For example, TR/IG results can retrieve all alleles belonging to the standardized symbol, along with their amino acid sequences.
-See the :py:class:`~tidytcells.result.ReceptorGene`, :py:class:`~tidytcells.result.Junction` and :py:class:`~tidytcells.result.MhGene` classes.
+See the :py:class:`~tidytcells.result.ReceptorGene`, :py:class:`~tidytcells.result.Junction` and :py:class:`~tidytcells.result.MhGene` classes for the full overview.
+For example, TR/IG results can retrieve all alleles belonging to the standardized symbol, along with their amino acid sequence:
 
 >>> result = tt.ig.standardize("IGHV3-23")
 >>> result.get_all_alleles()
