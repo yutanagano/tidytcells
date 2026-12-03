@@ -73,13 +73,13 @@ def standardize(
         and correction improves the V gene alignment. Defaults to ``False``.
     allow_fw_correction
         Whether to allow the last amino acid in the input sequence to be corrected to 'F' or 'W'
-        if it is a potential sequencing error (only "I", "L", "V", "Y", "S", "C", "G",  "R")
+        if it is a potential sequencing error (only "I", "L", "V", "Y", "S", "C", "G", "R")
         and correction improves the J gene alignment. Defaults to ``False``.
     enforce_functional_v
         Only consider V genes which are annotated to be 'functional' (excluding ORFs and pseudogenes).
         Defaults to ``True``.
     enforce_functional_j
-        Only consider V genes which are annotated to be 'functional' (excluding ORFs and pseudogenes).
+        Only consider J genes which are annotated to be 'functional' (excluding ORFs and pseudogenes).
         Due to its shorter size it can be difficult to determine whether a J gene is truly functional,
         and including ORFs/pseudogenes is therefore recommended for J genes but not for V genes.
         Defaults to ``False``.
@@ -126,18 +126,80 @@ def standardize(
         'SADA'
 
         Strings that are valid amino acid sequences but do not start and end
-        with the appropriate residues can be corrected based on V/J gene or locus information.
-        When no gene information is provided, all possible genes for a given locus are tried.
+        with the conserved residues can be corrected based on V/J gene or locus information.
+        When no gene information is provided, all genes for the given locus are tried.
 
-        >>> tt.junction.standardize("sada", locus="TR").junction
-        'CSADAF'
+        >>> tt.junction.standardize("ASQY", locus="TR").junction
+        'CASQYF'
 
-        When the provided sequence is too long, it will be trimmed
+        When the provided sequence is too long, it will be trimmed.
 
         >>> tt.junction.standardize("yicsadafg", locus="TR").junction
         'CSADAF'
 
-        Sequences which cannot be standardized to junctions (no matches with V/J genes) will be rejected.
+        The best matching V and J alleles on which the standardization was based are recorded
+        in 'v_gene_match' and 'j_gene_match', along with their alignment scores in 'v_score' and
+        'j_score'. If multiple alleles have the same score, all are listed.
+
+        >>> result = tt.junction.standardize("CASSPGGADRRIDGYTF", locus="TR")
+        >>> result.v_gene_match
+        'TRBV18*01, TRBV18*02'
+        >>> result.v_score
+        5
+        >>> result.j_gene_match
+        'TRBJ1-2*01'
+        >>> result.j_score
+        4
+
+        When `v_symbol` or `j_symbol` is supplied, only alleles of the given genes are considered.
+
+        >>> result = tt.junction.standardize(
+        ...     "CASSPGGADRRIDGYTF", locus="TRB", v_symbol="TRBV6-5", j_symbol="TRBJ1-2"
+        ... )
+        >>> result.v_gene_match
+        'TRBV6-5*01'
+        >>> result.v_score
+        4
+
+        The conserved trailing residue can be intelligently inferred if
+        `j_symbol` is supplied.
+
+        >>> tt.junction.standardize("CSADKLI", locus="TR", j_symbol="TRAJ38").junction
+        'CSADKLIW'
+        >>> tt.junction.standardize("CSADKLI", locus="TR", j_symbol="TRAJ37").junction
+        'CSADKLIF'
+
+        Missing conserved leading C residues can be inferred from the `v_symbol`, even
+        when the provided sequence already starts with a C.
+
+        >>> tt.junction.standardize("CSYAYVF", locus="IG", v_symbol="IGLV2-11").junction
+        'CCSYAYVF'
+        >>> tt.junction.standardize("CSYAYVF", locus="IG", v_symbol="IGLV2-14").junction
+        'CSYAYVF'
+
+        Automatic correction of sequencing errors in the leading/trailing amino acid may be
+        enabled with `allow_c_correction` and `allow_fw_correction`. This will only correct
+        amino acids which could have occurred with 1 nucleotide difference in the codon.
+
+        >>> tt.junction.standardize("WASSPGVFGANVLTF", locus="TR", allow_c_correction=True).junction
+        'CASSPGVFGANVLTF'
+
+        Reconstruction of more than 1 amino acid can be enabled with `max_v_reconstruction`
+        and `max_j_reconstruction`. Since this potentially adds many amino acids to the
+        provided sequence, it is recommended to set `v_symbol` and `j_symbol` as precisely
+        as possible to ensure correct results.
+
+        >>> tt.junction.standardize(
+        ...     "MRESENMD",
+        ...     locus="TRA",
+        ...     v_symbol="TRAV14/DV4",
+        ...     j_symbol="TRAJ12",
+        ...     max_v_reconstruction=3,
+        ...     max_j_reconstruction=8,
+        ... ).junction
+        'CAMRESENMDSSYKLIF'
+
+        Sequences which cannot be standardized to junctions will be rejected.
         The result object will provide an error message and attempted partial fix.
 
         >>> result = tt.junction.standardize("ASWEHGH", locus="TR")
@@ -146,53 +208,33 @@ def standardize(
         >>> result.is_standardized
         False
         >>> result.error
-        'J alignment unsuccessful; J side reconstruction unsuccessful.'
+        'J alignment unsuccessful for any J symbol (homosapiens)'
         >>> result.attempted_fix
         'CASWEHGH'
 
-        Other available properties are 'original_input' and 'species'.
+        If standardization fails solely because multiple reconstructions are possible,
+        all candidate junctions can be retrieved with 'ambiguous_junctions'.
+
+        >>> result = tt.junction.standardize(
+        ...     "SEPGGADRRIDGYTF",
+        ...     locus="TR",
+        ...     v_symbol="TRBV10-1,TRBV10-3",
+        ...     max_v_reconstruction=3,
+        ... )
+        >>> result.is_ambiguous
+        True
+        >>> result.ambiguous_junctions
+        ['CAISEPGGADRRIDGYTF', 'CASSEPGGADRRIDGYTF']
+
+        Other available properties are 'original_input', 'species' and 'germline_database'.
+
+        >>> result = tt.junction.standardize("CASSPGGADRRIDGYTF", locus="TR")
         >>> result.original_input
-        'ASWEHGH'
+        'CASSPGGADRRIDGYTF'
         >>> result.species
         'homosapiens'
-
-        The conserved trailing residue can be intelligently inferred if
-        `j_symbol` is supplied.
-
-        >>> tt.junction.standardize("CSADKLI", locus="TR" j_symbol="TRAJ38").junction
-        'CSADKLIW'
-        >>> tt.junction.standardize("CSADKLI", locus="TR" j_symbol="TRAJ37").junction
-        'CSADKLIF'
-
-        Missing conserved leading C residues can be inferred from the `v_symbol`, even
-        when the provided sequence already starts with a C.
-
-        >>> tt.junction.standardize("CSYAYVF", locus="IG" v_symbol="IGLV2-11").junction
-        'CCSYAYVF'
-        >>> tt.junction.standardize("CSYAYVF", locus="IG" v_symbol="IGLV2-11").cdr3
-        'CSYAYV'
-        >>> tt.junction.standardize("CSYAYVF", locus="IG" v_symbol="IGLV2-14").junction
-        'CSYAYVF'
-
-        Auotmatic correction of sequencing errors in the leading/trailing amino acid may be
-        enabled with `allow_c_correction` and `allow_fw_correction`. This will only correct
-        amino acids which could have occurred with 1 nucleotide difference in the codon.
-
-        >>> tt.junction.standardize("WASSPGVFGANVLTF", locus="TR", allow_c_correction=True).junction
-        'CASSPGVFGANVLTF'
-
-        Reconstruction of more than 1 amino acid can be enabled with `allow_v_reconstruction`
-        and `allow_j_reconstruction`. Since this option potentially adds many amino acids to the
-        provided sequence, it is recommended to set `v_symbol` and `j_symbol` to as detailed
-        information as possible to ensure correct results.
-
-        >>> tt.junction.standardize("MRESENMD", locus="TR", \
-                                    allow_v_reconstruction=True, allow_j_reconstruction=True, \
-                                    v_symbol="TRAV14/DV4", j_symbol="TRAJ12").junction
-        'CAMRESENMDSSYKLIF'
-
-
-
+        >>> result.germline_database
+        {'source': 'IMGT', 'resource': 'IMGT/GENE-DB', 'version': '202646-7'}
 
     .. topic:: Decision Logic
 
@@ -204,50 +246,48 @@ def standardize(
 
         .. code-block:: none
 
-
             0. sanity-check input
-            Skip standardization if invalid parameters are passed (invalid amino acids in sequence, invalid species, etc)
+            Skip standardization if invalid parameters are passed (empty sequence, invalid amino acids,
+            unsupported species or germline database, etc)
 
             1. select candidate V/J genes
-            Retrieve all possible V and J genes based on the provided `locus`, `j_symbol`, `v_symbol` and `enforce_functional_v`, `enforce_functional_j`
+            Retrieve all possible V and J alleles based on `locus`, `v_symbol`, `j_symbol`,
+            `enforce_functional_v` and `enforce_functional_j`
+            Alleles of the same gene with identical sequences are collapsed
 
             IF an allele-level V/J symbol is provided for which no sequence information is known:
                 set standardization status as failed (no sequence information known for <symbol>)
 
             2. align sequence to V/J genes
-            Attempt to align to each of the retrieved V and J gene sequences through a sliding window approach:
-                - Allow any number of amino acids to be removed from V gene C-terminus or J gene N-terminus (simulating junction site deletion)
-                - Keep only V genes with at least 1 amino acid overlap with the sequence and with C as conserved amino acid
-                - Keep only J genes with at least 1 amino acid overlap and at most 1 mismatch within the alignment
-                - Keep only V and J alignments with the highest overlap score (+1 score for match, -1.5 penalty for mismatch, 0 score for terminal overhangs)
+            Align the sequence to each candidate V and J sequence through a sliding window approach:
+                - Allow any number of amino acids to be removed from the V gene C-terminus or J gene N-terminus
+                  (simulating junction site deletion)
+                - Score alignments with +1 per match, a mismatch penalty (TR: -1.5, IG: -0.75),
+                  and 0 for terminal overhangs
+                - Keep only alignments reaching a minimum score (TR: 2, IG: 1)
+                - Keep only the highest scoring V and J alignments
 
-            IF  (`allow_c_correction` is True AND sequence start is in ("W", "S", "R", "G", "Y", "F")) OR
-                (`allow_fw_correction` is True AND sequence end is in ("I", "L", "V", "Y", "S", "C", "G",  "R")):
+            IF (`allow_c_correction` is True AND sequence start is in ("W", "S", "R", "G", "Y", "F")) OR
+               (`allow_fw_correction` is True AND sequence end is in ("I", "L", "V", "Y", "S", "C", "G", "R")):
 
-                Repeat alignments with 'sequencing error corrected' version of the sequence (start -> C; end -> F, then end -> W)
-                IF a higher alignment score is found with the corrected sequence compared to original:
+                Repeat alignments with the 'sequencing error corrected' sequence (start -> C; end -> F or W)
+                IF the corrected sequence yields a higher alignment score without changing the sequence length:
                     overwrite the original sequence with the corrected sequence
-                    keep only the best alignments associated with the corrected sequence
 
             IF no alignments are found:
                 set standardization status as failed (<V/J> alignment unsuccessful)
 
             3. correct J side
-            FOR each successful J gene alignment:
-                compute the corrected sequence according to this alignment
-                IF the alignment matches perfectly up to the conserved amino acid:
-                    no J-side correction needed, skip to step 4.
+            FOR each J alignment:
+                compute the corrected sequence (unchanged, trimmed, or extended with up to
+                `max_j_reconstruction` amino acids)
 
-            IF any corrected sequences add only 1 terminal amino acid:
-                keep only these, drop all other corrected sequences
-            ELSE:
-                'trimming' corrections are kept or corrections adding >1 amino acid if `allow_j_reconstruction` is True.
+            IF any alignment matches the sequence perfectly up to the conserved amino acid:
+                no J side correction needed, skip to step 4
 
-            IF `j_symbol` is None:
-                keep only corrections ending with canonical F / W conserved amino acids
-
-            IF one possible J side correction remains:
-                keep only this correction, skip to step 4
+            IF multiple corrections remain:
+                prefer corrections adding only 1 terminal amino acid
+                IF corrections differ only in the last amino acid, prefer canonical F / W
 
             IF no J side corrections remain:
                 set standardization status as failed (J side reconstruction unsuccessful)
@@ -256,20 +296,18 @@ def standardize(
                 set standardization status as failed (J side reconstruction ambiguous)
 
             4. correct V side
-            FOR each successful V gene alignment:
-                compute the corrected sequence according to this alignment
-                IF any alignment matches perfectly up to the conserved leading C:
-                    no V-side correction needed, skip to step 4.
+            FOR each V alignment:
+                compute the corrected sequence (unchanged, trimmed, or extended with up to
+                `max_v_reconstruction` amino acids)
+            Keep only corrections starting with C
 
-            IF any alignment adds only 1 leading C:
-                keep only these, drop all other corrected sequences
-            ELSE:
-                'trimming' corrections are kept or corrections adding >1 amino acid if `allow_c_reconstruction` is True.
+            IF any alignment matches the sequence perfectly up to the conserved leading C:
+                no V side correction needed, skip to step 5
 
-            IF one possible V side correction remains:
+            IF any correction adds only 1 leading C:
                 keep only this correction, skip to step 5
 
-            IF no V side corrections remain,:
+            IF no V side corrections remain:
                 set standardization status as failed (V side reconstruction unsuccessful)
 
             IF multiple contradicting V side corrections remain:
@@ -280,6 +318,9 @@ def standardize(
                 set standardization status as failed (junction too short)
 
             6. finalisation
+            Record the best matching V and J alleles and their alignment scores
+            IF standardization failed solely due to ambiguity:
+                record all candidate junctions in `ambiguous_junctions`
             IF standardization has not failed:
                 consider standardization a success
             RETURN :py:class:`~tidytcells.result.Junction`
@@ -389,6 +430,11 @@ def standardize(
                 original_input, f"Not a valid amino acid sequence, found: {char}"
             )
 
+    if len(seq) == 0:
+        if log_failures:
+            logger.warning("Empty sequence input")
+        return Junction(original_input, "Empty sequence input")
+
     if locus[0:2] == "TR":
         registry = TR_SYMBOLS_BY_SP_DB
     elif locus[0:2] == "IG":
@@ -423,6 +469,7 @@ def standardize(
         return Junction(original_input, msg)
 
     allele_tree = receptor_databases[receptor_database]["symbols"]
+    germline_database_info = receptor_databases[receptor_database]["provenance"]
 
     result = JunctionStandardizer(
         seq=seq,
@@ -436,7 +483,7 @@ def standardize(
         max_v_reconstruction=max_v_reconstruction,
         max_j_reconstruction=max_j_reconstruction,
         species=species,
-        germline_database=receptor_database,
+        germline_database=germline_database_info,
         allele_tree=allele_tree,
     ).result
 
