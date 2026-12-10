@@ -6,6 +6,18 @@ def load_json(filename: str) -> dict:
     return json.loads(files(__name__).joinpath(filename).read_text())
 
 
+TR_AMBIGUOUS_NOMENCLATURES =  {
+    "homosapiens":
+        load_json("homosapiens_tr_ambiguous_nomenclature.json"),
+    "musmusculus":
+        load_json("musmusculus_tr_ambiguous_nomenclature.json")
+}
+
+IG_AMBIGUOUS_NOMENCLATURES =  {
+    "homosapiens":
+        load_json("homosapiens_ig_ambiguous_nomenclature.json"),
+}
+
 TR_SYMBOLS_BY_SP_DB = {
     "homosapiens": {
         "IMGT": {
