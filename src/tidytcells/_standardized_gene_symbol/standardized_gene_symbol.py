@@ -106,6 +106,7 @@ class ReceptorGeneSymbolStandardizer(ABC):
             allele_designation=self._allele_designation,
             gene_name=gene_name,
             subgroup_name=subgroup_name,
+            receptor_type=self.receptor_type,
             species=self.species,
             germline_database=self.germline_database,
         )
