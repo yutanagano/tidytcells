@@ -249,6 +249,36 @@ class TestStandardizeHomoSapiens:
         assert result.species == species
 
     @pytest.mark.parametrize(
+        ("symbol", "expected", "expected_ambiguous"),
+        (
+                # Ambiguous nomenclature is based on the input, regardless of how it gets standardized with synonyms
+                ("TRAV7S1", "TRAV7", {'TRAV1-1': ['Arden: 7S1'], 'TRAV7': ['Boysen: 7S1']}),
+                ("TRAV7.1", "TRAV7", {'TRAV1-1': ['Arden: 7S1'], 'TRAV7': ['Boysen: 7S1']}),
+                ("TCRAV7S1", "TRAV1-1", {'TRAV1-1': ['Arden: 7S1'], 'TRAV7': ['Boysen: 7S1']}),
+                ("TRAV07-01", "TRAV7", {'TRAV1-1': ['Arden: 7S1'], 'TRAV7': ['Boysen: 7S1']}),
+                ("AV7S1", "TRAV7", {'TRAV1-1': ['Arden: 7S1'], 'TRAV7': ['Boysen: 7S1']}),
+                ("TRAV7S1*01", "TRAV7*01", {'TRAV1-1': ['Arden: 7S1'], 'TRAV7': ['Boysen: 7S1']}),
+                ("TRAV7", "TRAV7", None),
+                ("TRBV6-3", "TRBV6-3", {'TRBV7-6': ['Arden: 6S3'], 'TRBV7-8': ['Wei: 6S3']}),
+                ("TRBV2", "TRBV2", {'TRBV20': ['Wilson: 2']}),
+                ("TRBV13S2", None,
+                 {'TRBV6-2': ['Arden: 13S2a', 'Wei: 13S2a'], 'TRBV6-3': ['Arden: 13S2b', 'Wei: 13S2b']}),
+                ("TRBV6-14", None, {'TRBV7-7': ['Wei: 6S14']}),
+                ("TRAV14S1", "TRAV14-1",
+                 {'TRAV14/DV4': ['Boysen: hADV14S1'], 'TRAV38-2/DV8': ['Arden: 14S1-ADV14S1']}),
+                ("TRAV38-2/DV8", "TRAV38-2/DV8", None),
+                ("TRBV5-1", "TRBV5-1", None),
+                ("TRAJ7", "TRAJ7", None),
+        ),
+    )
+    def test_ambiguous_gene_symbol(self, symbol, expected, expected_ambiguous):
+        result = tr.standardize(symbol=symbol)
+
+        assert result.symbol == expected
+        assert expected_ambiguous == result.get_nomenclature_ambiguities()
+
+
+    @pytest.mark.parametrize(
         ("symbol", "expected_alleles", "enforce_functional", "species"),
         (
             ("TRAV1-1", ["TRAV1-1*01", "TRAV1-1*02"], True, "homosapiens"),
@@ -345,6 +375,33 @@ class TestStandardizeMusMusculus:
         assert not result.is_standardized
         assert result.symbol is None
         assert result.species == "musmusculus"
+
+    @pytest.mark.parametrize(
+        ("symbol", "expected", "expected_ambiguous"),
+        (
+                ("TRAV8-1", "TRAV8-1", {'TRAV12D-1': ['Arden: AV8S1/AV8S8/AV8S12/AV8S15']}),
+                ("TRAV12-1", "TRAV12-1", {'TRAV2': ['Arden: AV12S1']}),
+                ("TRBV2", "TRBV2", {'TRBV1': ['Wilson: 2']}),
+                ("TRBV13-1", "TRBV13-1", {'TRBV14': ['Arden: 13S1']}),
+                ("TRBV2S1", "TRBV2", {'TRBV1': ['Arden: 2S1']}),
+                ("AV8S8", None, {'TRAV12D-1': ['Arden: AV8S1/AV8S8/AV8S12/AV8S15']}),
+                ("TRAV10S3", None, {'TRAV13D-4': ['Arden: AV10S3']}),
+                ("TRAV16S2", None, {'TRAV20': ['Arden: AV16S2P']}),
+                ("TRBV8S3", None, {'TRBV13-1': ['Wilson: 8.3', 'Arden: 8S3']}),
+                ("TRBV5.2", None, {'TRBV12-1': ['Wilson: 5.2', 'Arden: 5S2']}),
+                ("TRAV15D-1/DV6D-1", "TRAV15D-1/DV6D-1",
+                 {'TRAV10': ['Arden: AV15S1'], 'TRAV21/DV12': ['Arden: AV6S1/DV6S2']}),
+                ("TRBV13-2", "TRBV13-2", None),
+                ("TRDV1", "TRDV1", None),
+                ("TRAJ1", "TRAJ1", None),
+        ),
+    )
+    def test_ambiguous_gene_symbol(self, symbol, expected, expected_ambiguous):
+        result = tr.standardize(symbol=symbol, species="musmusculus")
+
+        assert result.symbol == expected
+        assert expected_ambiguous == result.get_nomenclature_ambiguities()
+
 
 
 class TestQuery:

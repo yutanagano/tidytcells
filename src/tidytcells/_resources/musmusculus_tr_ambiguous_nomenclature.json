@@ -1,0 +1,800 @@
+{
+    "TRAV": {
+        "1-1": {
+            "TRAV7-3": [
+                "Arden: AV1S1"
+            ]
+        },
+        "1-2": {
+            "TRAV7D-4": [
+                "Arden: AV1S2/AV1S8"
+            ]
+        },
+        "1-3": {
+            "TRAV7D-3": [
+                "Arden: AV1S3/AV1S6"
+            ]
+        },
+        "1-4": {
+            "TRAV7-4": [
+                "Arden: AV1S4"
+            ]
+        },
+        "1-5": {
+            "TRAV7-6": [
+                "Arden: AV1S5"
+            ]
+        },
+        "1-6": {
+            "TRAV7D-3": [
+                "Arden: AV1S3/AV1S6"
+            ]
+        },
+        "1-7": {
+            "TRAV7D-2": [
+                "Arden: AV1S7"
+            ]
+        },
+        "1-8": {
+            "TRAV7D-4": [
+                "Arden: AV1S2/AV1S8"
+            ]
+        },
+        "10-1": {
+            "TRAV13-2": [
+                "Arden: AV10S1"
+            ]
+        },
+        "10-2": {
+            "TRAV13D-1": [
+                "Arden: AV10S2/AV10S9"
+            ]
+        },
+        "10-3": {
+            "TRAV13D-4": [
+                "Arden: AV10S3"
+            ]
+        },
+        "10-5": {
+            "TRAV13-3": [
+                "Arden: AV10S5"
+            ]
+        },
+        "10-6": {
+            "TRAV13D-2": [
+                "Arden: AV10S6"
+            ]
+        },
+        "10-7": {
+            "TRAV13-4/DV7": [
+                "Arden: DV10S7"
+            ]
+        },
+        "10-8": {
+            "TRAV13-1": [
+                "Arden: AV10S8"
+            ]
+        },
+        "10-9": {
+            "TRAV13D-1": [
+                "Arden: AV10S2/AV10S9"
+            ]
+        },
+        "11-1": {
+            "TRAV4D-4": [
+                "Arden: AV11S1/AV11S6"
+            ]
+        },
+        "11-2": {
+            "TRAV4-2": [
+                "Arden: AV11S2"
+            ]
+        },
+        "11-3": {
+            "TRAV4D-3": [
+                "Arden: AV11S3/AV11S7"
+            ]
+        },
+        "11-4": {
+            "TRAV4-3": [
+                "Arden: AV11S4"
+            ]
+        },
+        "11-5": {
+            "TRAV4-4/DV10": [
+                "Arden: ADV11S5"
+            ]
+        },
+        "11-6": {
+            "TRAV4D-4": [
+                "Arden: AV11S1/AV11S6"
+            ]
+        },
+        "11-7": {
+            "TRAV4D-3": [
+                "Arden: AV11S3/AV11S7"
+            ]
+        },
+        "12-1": {
+            "TRAV2": [
+                "Arden: AV12S1"
+            ]
+        },
+        "13-1": {
+            "TRAV5D-4": [
+                "Arden: AV13S1"
+            ]
+        },
+        "13-2": {
+            "TRAV5-4": [
+                "Arden: AV13S2"
+            ]
+        },
+        "14-1": {
+            "TRAV11D": [
+                "Arden: AV14S1"
+            ]
+        },
+        "14-2": {
+            "TRAV11": [
+                "Arden: AV14S2"
+            ]
+        },
+        "15-1": {
+            "TRAV10": [
+                "Arden: AV15S1"
+            ]
+        },
+        "16-2": {
+            "TRAV20": [
+                "Arden: AV16S2P"
+            ]
+        },
+        "17-1": {
+            "TRAV16D/DV11": [
+                "Arden: AV17S1/ADV17S2"
+            ]
+        },
+        "17-2": {
+            "TRAV16D/DV11": [
+                "Arden: AV17S1/ADV17S2"
+            ]
+        },
+        "17-3": {
+            "TRAV16": [
+                "Arden: AV17S3"
+            ]
+        },
+        "18-1": {
+            "TRAV8D-1": [
+                "Arden: AV18S1"
+            ]
+        },
+        "19-1": {
+            "TRAV1": [
+                "Arden: AV19S1"
+            ]
+        },
+        "2-1": {
+            "TRAV14-2": [
+                "Arden: AV2S1/AV2S9"
+            ]
+        },
+        "2-2": {
+            "TRAV14-1": [
+                "Arden: AV2S2/AV2S7"
+            ]
+        },
+        "2-3": {
+            "TRAV14-3": [
+                "Arden: AV2S3"
+            ]
+        },
+        "2-4": {
+            "TRAV14D-1": [
+                "Arden: AV2S4"
+            ]
+        },
+        "2-7": {
+            "TRAV14-1": [
+                "Arden: AV2S2/AV2S7"
+            ]
+        },
+        "2-8": {
+            "TRAV14D-3/DV8": [
+                "Arden: DV2S8"
+            ]
+        },
+        "2-9": {
+            "TRAV14-2": [
+                "Arden: AV2S1/AV2S9"
+            ]
+        },
+        "20-1": {
+            "TRAV19": [
+                "Arden: AV20S1"
+            ]
+        },
+        "3-1": {
+            "TRAV9-4": [
+                "Arden: AV3S1"
+            ]
+        },
+        "3-2": {
+            "TRAV9D-4": [
+                "Arden: AV3S2/AV3S5"
+            ]
+        },
+        "3-3": {
+            "TRAV9D-3": [
+                "Arden: AV3S3"
+            ]
+        },
+        "3-4": {
+            "TRAV9D-1": [
+                "Arden: AV3S4/AV3S8"
+            ]
+        },
+        "3-5": {
+            "TRAV9D-4": [
+                "Arden: AV3S2/AV3S5"
+            ]
+        },
+        "3-6": {
+            "TRAV9D-2": [
+                "Arden: AV3S6"
+            ]
+        },
+        "3-7": {
+            "TRAV9-3": [
+                "Arden: AV3S7"
+            ]
+        },
+        "3-8": {
+            "TRAV9D-1": [
+                "Arden: AV3S4/AV3S8"
+            ]
+        },
+        "4-10": {
+            "TRAV6D-6": [
+                "Arden: AV4S3/AV4S7/AV4S10"
+            ]
+        },
+        "4-11": {
+            "TRAV6-1": [
+                "Arden: AV4S11"
+            ]
+        },
+        "4-12": {
+            "TRAV6D-3": [
+                "Arden: AV4S6/AV4S12"
+            ]
+        },
+        "4-2": {
+            "TRAV6D-5": [
+                "Arden: AV4S2"
+            ]
+        },
+        "4-3": {
+            "TRAV6D-6": [
+                "Arden: AV4S3/AV4S7/AV4S10"
+            ]
+        },
+        "4-4": {
+            "TRAV6-6": [
+                "Arden: AV4S4"
+            ]
+        },
+        "4-5": {
+            "TRAV6-2": [
+                "Arden: AV4S5"
+            ]
+        },
+        "4-6": {
+            "TRAV6D-3": [
+                "Arden: AV4S6/AV4S12"
+            ]
+        },
+        "4-7": {
+            "TRAV6D-6": [
+                "Arden: AV4S3/AV4S7/AV4S10"
+            ]
+        },
+        "4-8": {
+            "TRAV6-7/DV9": [
+                "Arden: DV4S8"
+            ]
+        },
+        "4-9": {
+            "TRAV6D-7": [
+                "Arden: AV4S9"
+            ]
+        },
+        "5-1": {
+            "TRAV3-3": [
+                "Arden: AV5S1/AV5S2"
+            ]
+        },
+        "5-2": {
+            "TRAV3-3": [
+                "Arden: AV5S1/AV5S2"
+            ]
+        },
+        "5-3": {
+            "TRAV3-1": [
+                "Arden: AV5S3"
+            ]
+        },
+        "6-1": {
+            "TRAV21/DV12": [
+                "Arden: AV6S1/DV6S2"
+            ]
+        },
+        "6-2": {
+            "TRAV21/DV12": [
+                "Arden: AV6S1/DV6S2"
+            ]
+        },
+        "7-1": {
+            "TRAV15D-1/DV6D-1": [
+                "Arden: ADV7S1/DV7S6"
+            ]
+        },
+        "7-2": {
+            "TRAV15-1/DV6-1": [
+                "Arden: ADV7S2"
+            ]
+        },
+        "7-4": {
+            "TRAV15-2/DV6-2": [
+                "Arden: DV7S4"
+            ]
+        },
+        "7-5": {
+            "TRAV15D-2/DV6D-2": [
+                "Arden: DV7S5"
+            ]
+        },
+        "7-6": {
+            "TRAV15D-1/DV6D-1": [
+                "Arden: ADV7S1/DV7S6"
+            ]
+        },
+        "8-1": {
+            "TRAV12D-1": [
+                "Arden: AV8S1/AV8S8/AV8S12/AV8S15"
+            ]
+        },
+        "8-10": {
+            "TRAV12-3": [
+                "Arden: AV8S2/AV8S10"
+            ]
+        },
+        "8-11": {
+            "TRAV12-1": [
+                "Arden: AV8S4/AV8S7/AV8S9/AV8S11"
+            ]
+        },
+        "8-12": {
+            "TRAV12D-1": [
+                "Arden: AV8S1/AV8S8/AV8S12/AV8S15"
+            ]
+        },
+        "8-13": {
+            "TRAV12-2": [
+                "Arden: AV8S13"
+            ]
+        },
+        "8-14": {
+            "TRAV12D-3": [
+                "Arden: AV8S6/AV8S14"
+            ]
+        },
+        "8-15": {
+            "TRAV12D-1": [
+                "Arden: AV8S1/AV8S8/AV8S12/AV8S15"
+            ]
+        },
+        "8-2": {
+            "TRAV12-3": [
+                "Arden: AV8S2/AV8S10"
+            ]
+        },
+        "8-3": {
+            "TRAV12D-2": [
+                "Arden: AV8S3/AV8S5"
+            ]
+        },
+        "8-4": {
+            "TRAV12-1": [
+                "Arden: AV8S4/AV8S7/AV8S9/AV8S11"
+            ]
+        },
+        "8-5": {
+            "TRAV12D-2": [
+                "Arden: AV8S3/AV8S5"
+            ]
+        },
+        "8-6": {
+            "TRAV12D-3": [
+                "Arden: AV8S6/AV8S14"
+            ]
+        },
+        "8-7": {
+            "TRAV12-1": [
+                "Arden: AV8S4/AV8S7/AV8S9/AV8S11"
+            ]
+        },
+        "8-8": {
+            "TRAV12D-1": [
+                "Arden: AV8S1/AV8S8/AV8S12/AV8S15"
+            ]
+        },
+        "8-9": {
+            "TRAV12-1": [
+                "Arden: AV8S4/AV8S7/AV8S9/AV8S11"
+            ]
+        },
+        "9-2": {
+            "TRAV17": [
+                "Arden: AV9S2"
+            ]
+        }
+    },
+    "TRBV": {
+        "1": {
+            "TRBV5": [
+                "Wilson: 1"
+            ]
+        },
+        "1-1": {
+            "TRBV5": [
+                "Arden: 1S1"
+            ]
+        },
+        "10": {
+            "TRBV4": [
+                "Wilson: 10"
+            ]
+        },
+        "10-1": {
+            "TRBV4": [
+                "Arden: 10S1"
+            ]
+        },
+        "11": {
+            "TRBV16": [
+                "Wilson: 11"
+            ]
+        },
+        "11-1": {
+            "TRBV16": [
+                "Arden: 11S1"
+            ]
+        },
+        "12": {
+            "TRBV15": [
+                "Wilson: 12"
+            ]
+        },
+        "12-1": {
+            "TRBV15": [
+                "Arden: 12S1"
+            ]
+        },
+        "13": {
+            "TRBV14": [
+                "Wilson: 13"
+            ]
+        },
+        "13-1": {
+            "TRBV14": [
+                "Arden: 13S1"
+            ]
+        },
+        "14": {
+            "TRBV31": [
+                "Wilson: 14"
+            ]
+        },
+        "14-1": {
+            "TRBV31": [
+                "Arden: 14S1"
+            ]
+        },
+        "15": {
+            "TRBV20": [
+                "Wilson: 15"
+            ]
+        },
+        "15-1": {
+            "TRBV20": [
+                "Arden: 15S1"
+            ]
+        },
+        "16": {
+            "TRBV3": [
+                "Wilson: 16"
+            ]
+        },
+        "16-1": {
+            "TRBV3": [
+                "Arden: 16S1"
+            ]
+        },
+        "17": {
+            "TRBV24": [
+                "Wilson: 17"
+            ]
+        },
+        "17-1": {
+            "TRBV24": [
+                "Arden: 17S1"
+            ]
+        },
+        "18": {
+            "TRBV30": [
+                "Wilson: 18"
+            ]
+        },
+        "18-1": {
+            "TRBV30": [
+                "Arden: 18S1"
+            ]
+        },
+        "19": {
+            "TRBV21": [
+                "Wilson: 19"
+            ]
+        },
+        "19-1": {
+            "TRBV21": [
+                "Arden: 19S1"
+            ]
+        },
+        "2": {
+            "TRBV1": [
+                "Wilson: 2"
+            ]
+        },
+        "2-1": {
+            "TRBV1": [
+                "Arden: 2S1"
+            ]
+        },
+        "20": {
+            "TRBV23": [
+                "Wilson: 20"
+            ]
+        },
+        "20-1": {
+            "TRBV23": [
+                "Arden: 20S1"
+            ]
+        },
+        "21-1": {
+            "TRBV25": [
+                "Arden: 21S1"
+            ]
+        },
+        "22-1": {
+            "TRBV22": [
+                "Arden: 22S1"
+            ]
+        },
+        "23-1": {
+            "TRBV18": [
+                "Arden: 23S1"
+            ]
+        },
+        "24-1": {
+            "TRBV9": [
+                "Arden: 24S1"
+            ]
+        },
+        "25-1": {
+            "TRBV10": [
+                "Arden: 25S1"
+            ]
+        },
+        "26-1": {
+            "TRBV6": [
+                "Arden: 26S1"
+            ]
+        },
+        "27-1": {
+            "TRBV7": [
+                "Arden: 27S1"
+            ]
+        },
+        "28-1": {
+            "TRBV8": [
+                "Arden: 28S1"
+            ]
+        },
+        "29-1": {
+            "TRBV11": [
+                "Arden: 29S1"
+            ]
+        },
+        "3-1": {
+            "TRBV26": [
+                "Wilson: 3.1",
+                "Arden: 3S1"
+            ]
+        },
+        "30-1": {
+            "TRBV27": [
+                "Arden: 30S1"
+            ]
+        },
+        "31-1": {
+            "TRBV28": [
+                "Arden: 31S1"
+            ]
+        },
+        "4": {
+            "TRBV2": [
+                "Wilson: 4"
+            ]
+        },
+        "4-1": {
+            "TRBV2": [
+                "Arden: 4S1"
+            ]
+        },
+        "5-1": {
+            "TRBV12-2": [
+                "Wilson: 5.1",
+                "Arden: 5S1"
+            ]
+        },
+        "5-2": {
+            "TRBV12-1": [
+                "Wilson: 5.2",
+                "Arden: 5S2"
+            ]
+        },
+        "5-3": {
+            "TRBV12-3": [
+                "Wilson: 5.3",
+                "Arden: 5S3"
+            ]
+        },
+        "6": {
+            "TRBV19": [
+                "Wilson: 6"
+            ]
+        },
+        "6-1": {
+            "TRBV19": [
+                "Arden: 6S1"
+            ]
+        },
+        "7": {
+            "TRBV29": [
+                "Wilson: 7"
+            ]
+        },
+        "7-1": {
+            "TRBV29": [
+                "Arden: 7S1"
+            ]
+        },
+        "8-1": {
+            "TRBV13-3": [
+                "Wilson: 8.1",
+                "Arden: 8S1"
+            ]
+        },
+        "8-2": {
+            "TRBV13-2": [
+                "Wilson: 8.2",
+                "Arden: 8S2"
+            ]
+        },
+        "8-3": {
+            "TRBV13-1": [
+                "Wilson: 8.3",
+                "Arden: 8S3"
+            ]
+        },
+        "9": {
+            "TRBV17": [
+                "Wilson: 9"
+            ]
+        },
+        "9-1": {
+            "TRBV17": [
+                "Arden: 9S1"
+            ]
+        }
+    },
+    "TRDV": {
+        "10-7": {
+            "TRAV13-4/DV7": [
+                "Arden: DV10S7"
+            ]
+        },
+        "101-1": {
+            "TRDV4": [
+                "Arden: DV101S1"
+            ]
+        },
+        "102-1": {
+            "TRDV1": [
+                "Arden: DV102S1"
+            ]
+        },
+        "104-1": {
+            "TRDV2-2": [
+                "Arden: DV104S1"
+            ]
+        },
+        "105-1": {
+            "TRDV5": [
+                "Arden: DV105S1"
+            ]
+        },
+        "11-5": {
+            "TRAV4-4/DV10": [
+                "Arden: ADV11S5"
+            ]
+        },
+        "17-1": {
+            "TRAV16D/DV11": [
+                "Arden: AV17S1/ADV17S2"
+            ]
+        },
+        "17-2": {
+            "TRAV16D/DV11": [
+                "Arden: AV17S1/ADV17S2"
+            ]
+        },
+        "2-8": {
+            "TRAV14D-3/DV8": [
+                "Arden: DV2S8"
+            ]
+        },
+        "4-8": {
+            "TRAV6-7/DV9": [
+                "Arden: DV4S8"
+            ]
+        },
+        "6-1": {
+            "TRAV21/DV12": [
+                "Arden: AV6S1/DV6S2"
+            ]
+        },
+        "6-2": {
+            "TRAV21/DV12": [
+                "Arden: AV6S1/DV6S2"
+            ]
+        },
+        "7-1": {
+            "TRAV15D-1/DV6D-1": [
+                "Arden: ADV7S1/DV7S6"
+            ]
+        },
+        "7-2": {
+            "TRAV15-1/DV6-1": [
+                "Arden: ADV7S2"
+            ]
+        },
+        "7-4": {
+            "TRAV15-2/DV6-2": [
+                "Arden: DV7S4"
+            ]
+        },
+        "7-5": {
+            "TRAV15D-2/DV6D-2": [
+                "Arden: DV7S5"
+            ]
+        },
+        "7-6": {
+            "TRAV15D-1/DV6D-1": [
+                "Arden: ADV7S1/DV7S6"
+            ]
+        }
+    }
+}

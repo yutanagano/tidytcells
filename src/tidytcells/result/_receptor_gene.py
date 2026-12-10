@@ -1,4 +1,5 @@
-from tidytcells._resources import IG_SYMBOLS_BY_SP_DB, TR_SYMBOLS_BY_SP_DB
+import re
+from tidytcells._resources import IG_SYMBOLS_BY_SP_DB, TR_SYMBOLS_BY_SP_DB, TR_AMBIGUOUS_NOMENCLATURES, IG_AMBIGUOUS_NOMENCLATURES
 from tidytcells._utils.alignment import get_compatible_symbols
 
 LEGAL_LOCI = {"TRA", "TRB", "TRG", "TRD", "TRA/D", "IGH", "IGL", "IGK"}
@@ -7,10 +8,14 @@ def _get_allele_tree(species: str, receptor_type: str, germline_database: str) -
     registry = TR_SYMBOLS_BY_SP_DB if receptor_type == "TR" else IG_SYMBOLS_BY_SP_DB
     return registry[species][germline_database]["symbols"]
 
-
 def _get_allele_data(allele_tree: dict, allele_symbol: str) -> dict:
     gene_name, allele_designation = allele_symbol.split("*")
     return allele_tree[gene_name][allele_designation]
+
+def _get_ambiguous_nomenclatures(species: str, receptor_type: str, locus: str, gene_type: str, gene_number: str) -> dict:
+    registry = TR_AMBIGUOUS_NOMENCLATURES if receptor_type == "TR" else IG_AMBIGUOUS_NOMENCLATURES
+
+    return registry[species].get(f"{locus}{gene_type}", {}).get(gene_number, {})
 
 
 class ReceptorGene:
@@ -137,6 +142,48 @@ class ReceptorGene:
 
             if gene_type in {"V", "D", "J"}:
                 return gene_type
+
+    def get_nomenclature_ambiguities(self) -> dict | None:
+        """
+        If ambiguous nomenclature mappings exist (e.g., TR V gene 9S1 in Arden and Boysen nomenclatures
+        map to IMGT TRBV3-1), this returns all IMGT name mappings. If no such ambiguity exists,
+        this returns ``None``.
+
+        Returns
+        -------
+        dict[str, list[str]] | None
+            A dictionary where the keys are IMGT names from clashing nomenclatures, if the
+            original input had been interpreted as another nomenclature (e.g., "TRBV3-1").
+            The dict values list the other nomenclatures and the matched gene names from
+            that nomenclature (e.g., ["Arden: 9S1", "Boysen: 9S1"])
+        """
+        ambiguities = {}
+
+        gene_groups = re.findall(r"(\d+)(?:D?[-.S](\d+))?", self._original_input.split("*")[0])
+
+        for gene_group in gene_groups:
+            gene_number = str(int(gene_group[0]))
+
+            if gene_group[1] != "":
+                gene_number += f"-{int(gene_group[1])}"
+
+            locus_list = ["TRA", "TRD"] if self.locus == "TRA/D" else [self.locus]
+
+            for locus_item in locus_list:
+                nc_result = _get_ambiguous_nomenclatures(
+                    self.species, self.receptor_type, locus_item, self.gene_type, gene_number
+                )
+
+                for imgt_name, nomenclatures in nc_result.items():
+                    if imgt_name not in ambiguities:
+                        ambiguities[imgt_name] = []
+
+                    for nomenclature in nomenclatures:
+                        if nomenclature not in ambiguities[imgt_name]:
+                            ambiguities[imgt_name].append(nomenclature)
+
+        if len(ambiguities) > 0:
+            return ambiguities
 
     @property
     def species(self) -> str | None:

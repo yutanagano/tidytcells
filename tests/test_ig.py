@@ -219,6 +219,26 @@ class TestStandardizeHomoSapiens:
         assert result.species == "homosapiens"
 
     @pytest.mark.parametrize(
+        ("symbol", "expected", "expected_ambiguous"),
+        (
+                ("IGLV3-2", "IGLV3-2", {'IGLV7-43': ['Kawasaki: 3-2']}),
+                ("IGLV4-3", "IGLV4-3", {'IGLV5-48': ['Kawasaki: 4-3']}),
+                ("IGLV3-1", "IGLV3-1", {'IGLV7-35': ['Kawasaki: 3-1P']}),
+                ("IGLV2-14*01", "IGLV2-14*01", {'IGLV3-21': ['Kawasaki: 2-14']}),
+                ("IGLV1-16", None, {'IGLV1-44': ['Kawasaki: 1-16']}),
+                ("IGLV2-1", None, {'IGLV3-1': ['Kawasaki: 2-1']}),
+                ("IGLV1-40", "IGLV1-40", None),
+                ("IGKV1-39", "IGKV1-39", None),
+                ("IGHV1-69", "IGHV1-69", None),
+        ),
+    )
+    def test_ambiguous_gene_symbol(self, symbol, expected, expected_ambiguous):
+        result = ig.standardize(symbol=symbol)
+
+        assert result.symbol == expected
+        assert expected_ambiguous == result.get_nomenclature_ambiguities()
+
+    @pytest.mark.parametrize(
         ("symbol", "expected_alleles", "enforce_functional", "species"),
         (
             (

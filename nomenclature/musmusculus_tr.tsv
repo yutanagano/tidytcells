@@ -1,0 +1,103 @@
+species	IMGT	Wilson	Arden
+musmusculus	TRAV21/DV12		AV6S1/DV6S2
+musmusculus	TRAV20		AV16S2P
+musmusculus	TRAV19		AV20S1
+musmusculus	TRAV17		AV9S2
+musmusculus	TRAV14-3		AV2S3
+musmusculus	TRAV13-4/DV7		DV10S7
+musmusculus	TRAV16		AV17S3
+musmusculus	TRAV13-3		AV10S5
+musmusculus	TRAV7-6		AV1S5
+musmusculus	TRAV6-7/DV9		DV4S8
+musmusculus	TRAV5-4		AV13S2
+musmusculus	TRAV4-4/DV10		ADV11S5
+musmusculus	TRAV9-4		AV3S1
+musmusculus	TRAV3-3		AV5S1/AV5S2
+musmusculus	TRAV15-2/DV6-2		DV7S4
+musmusculus	TRAV14-2		AV2S1/AV2S9
+musmusculus	TRAV13-2		AV10S1
+musmusculus	TRAV12-3		AV8S2/AV8S10
+musmusculus	TRAV9-3		AV3S7
+musmusculus	TRAV12-2		AV8S13
+musmusculus	TRAV4-3		AV11S4
+musmusculus	TRAV15-1/DV6-1		ADV7S2
+musmusculus	TRAV14-1		AV2S2/AV2S7
+musmusculus	TRAV13-1		AV10S8
+musmusculus	TRAV12-1		AV8S4/AV8S7/AV8S9/AV8S11
+musmusculus	TRAV11		AV14S2
+musmusculus	TRAV6-6		AV4S4
+musmusculus	TRAV10		AV15S1
+musmusculus	TRAV7-4		AV1S4
+musmusculus	TRAV7-3		AV1S1
+musmusculus	TRAV4-2		AV11S2
+musmusculus	TRAV14D-3/DV8		DV2S8
+musmusculus	TRAV13D-4		AV10S3
+musmusculus	TRAV16D/DV11		AV17S1/ADV17S2
+musmusculus	TRAV6D-7		AV4S9
+musmusculus	TRAV5D-4		AV13S1
+musmusculus	TRAV4D-4		AV11S1/AV11S6
+musmusculus	TRAV9D-4		AV3S2/AV3S5
+musmusculus	TRAV15D-2/DV6D-2		DV7S5
+musmusculus	TRAV13D-2		AV10S6
+musmusculus	TRAV12D-3		AV8S6/AV8S14
+musmusculus	TRAV9D-3		AV3S3
+musmusculus	TRAV12D-2		AV8S3/AV8S5
+musmusculus	TRAV4D-3		AV11S3/AV11S7
+musmusculus	TRAV9D-2		AV3S6
+musmusculus	TRAV15D-1/DV6D-1		ADV7S1/DV7S6
+musmusculus	TRAV14D-1		AV2S4
+musmusculus	TRAV13D-1		AV10S2/AV10S9
+musmusculus	TRAV12D-1		AV8S1/AV8S8/AV8S12/AV8S15
+musmusculus	TRAV11D		AV14S1
+musmusculus	TRAV6D-6		AV4S3/AV4S7/AV4S10
+musmusculus	TRAV6D-5		AV4S2
+musmusculus	TRAV9D-1		AV3S4/AV3S8
+musmusculus	TRAV8D-1		AV18S1
+musmusculus	TRAV7D-4		AV1S2/AV1S8
+musmusculus	TRAV7D-3		AV1S3/AV1S6
+musmusculus	TRAV6D-3		AV4S6/AV4S12
+musmusculus	TRAV7D-2		AV1S7
+musmusculus	TRAV6-2		AV4S5
+musmusculus	TRAV6-1		AV4S11
+musmusculus	TRAV3-1		AV5S3
+musmusculus	TRAV2		AV12S1
+musmusculus	TRAV1		AV19S1
+musmusculus	TRDV5		DV105S1
+musmusculus	TRDV4		DV101S1
+musmusculus	TRDV2-2		DV104S1
+musmusculus	TRDV1		DV102S1
+musmusculus	TRBV1	2	2S1
+musmusculus	TRBV2	4	4S1
+musmusculus	TRBV3	16	16S1
+musmusculus	TRBV4	10	10S1
+musmusculus	TRBV5	1	1S1
+musmusculus	TRBV6		26S1
+musmusculus	TRBV7		27S1
+musmusculus	TRBV8		28S1
+musmusculus	TRBV9		24S1
+musmusculus	TRBV10		25S1
+musmusculus	TRBV11		29S1
+musmusculus	TRBV12-1	5.2	5S2
+musmusculus	TRBV13-1	8.3	8S3
+musmusculus	TRBV12-2	5.1	5S1
+musmusculus	TRBV13-2	8.2	8S2
+musmusculus	TRBV12-3	5.3	5S3
+musmusculus	TRBV13-3	8.1	8S1
+musmusculus	TRBV14	13	13S1
+musmusculus	TRBV15	12	12S1
+musmusculus	TRBV16	11	11S1
+musmusculus	TRBV17	9	9S1
+musmusculus	TRBV18		23S1
+musmusculus	TRBV19	6	6S1
+musmusculus	TRBV20	15	15S1
+musmusculus	TRBV21	19	19S1
+musmusculus	TRBV22		22S1
+musmusculus	TRBV23	20	20S1
+musmusculus	TRBV24	17	17S1
+musmusculus	TRBV25		21S1
+musmusculus	TRBV26	3.1	3S1
+musmusculus	TRBV27		30S1
+musmusculus	TRBV28		31S1
+musmusculus	TRBV29	7	7S1
+musmusculus	TRBV30	18	18S1
+musmusculus	TRBV31	14	14S1
