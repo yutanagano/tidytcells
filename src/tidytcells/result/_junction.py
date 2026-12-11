@@ -85,7 +85,7 @@ class Junction:
     @property
     def germline_database(self) -> dict | None:
         """
-        The germline database that was used to standardize this receptor gene.
+        The germline database that was used to standardize this junction.
         The return value will contain a dictionary specifying the source (``"IMGT"`` / ``"OGRDB"``), resource and version number.
         """
         return self._germline_database
