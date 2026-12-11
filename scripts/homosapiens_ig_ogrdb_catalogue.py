@@ -106,8 +106,11 @@ def get_ogrdb_provenance(germline_sets: Dict[str, dict]) -> dict:
     versions = {}
 
     for locus, germline_set_file in germline_sets.items():
-        germline_set = germline_set_file["GermlineSet"][0]
-        versions[germline_set["germline_set_name"]] = str(germline_set["release_version"])
+        germline_set = germline_set_file["GermlineSet"]
+        assert len(germline_set) == 1, f"Found multiple germline sets for {locus}"
+        versions[germline_set[0]["germline_set_name"]] = str(
+            germline_set[0]["release_version"]
+        )
 
     return {
         "source": "OGRDB",

@@ -10,7 +10,6 @@ import pandas as pd
 
 import script_utility
 
-RELEASE_URL = "https://github.com/IEDB/MRO/releases/latest/download"
 
 # Only these species will be included
 SPECIES_NAMES = {
@@ -26,8 +25,13 @@ SPECIES_NAMES = {
 
 
 def main() -> None:
+    release = get_latest_release()
+    download_base = f"https://github.com/IEDB/MRO/releases/download/{release['tag_name']}"
+
     print("Fetching MRO data...")
-    molecules = load_molecules(fetch_protein_complexes(), fetch_molecule_export())
+    molecules = load_molecules(
+        fetch_protein_complexes(download_base), fetch_molecule_export(download_base)
+    )
     molecules["species"] = [get_species_name(taxon) for taxon in molecules["In Taxon"]]
 
     mapped_molecules = molecules[molecules["species"].notna()]
@@ -46,7 +50,11 @@ def main() -> None:
         for taxon, count in unmapped_taxa.items():
             print(f"  {taxon!r}: {count} rows")
 
-    provenance = get_mro_provenance()
+    provenance = {
+        "source": "MRO",
+        "resource": "MRO",
+        "version": release["tag_name"],
+    }
 
     for species, df in mapped_molecules.groupby("species"):
         print(f"Converting MRO data for {species}...")
@@ -75,24 +83,20 @@ def main() -> None:
             )
 
 
-def get_mro_provenance() -> dict:
-    release = json.loads(download("https://api.github.com/repos/IEDB/MRO/releases/latest"))
-
-    return {
-        "source": "MRO",
-        "resource": "MRO",
-        "version": release["tag_name"],
-    }
+def get_latest_release() -> dict:
+    return json.loads(download("https://api.github.com/repos/IEDB/MRO/releases/latest"))
 
 
-def fetch_protein_complexes() -> pd.DataFrame:
-    return read_tsv(io.BytesIO(download(f"{RELEASE_URL}/mro-protein-complexes.tsv")))
+def fetch_protein_complexes(download_base: str) -> pd.DataFrame:
+    return read_tsv(
+        io.BytesIO(download(f"{download_base}/mro-protein-complexes.tsv"))
+    )
 
 
-def fetch_molecule_export() -> pd.DataFrame:
+def fetch_molecule_export(download_base: str) -> pd.DataFrame:
     file_name = "molecule_export.tsv"
 
-    with zipfile.ZipFile(io.BytesIO(download(f"{RELEASE_URL}/iedb.zip"))) as archive:
+    with zipfile.ZipFile(io.BytesIO(download(f"{download_base}/iedb.zip"))) as archive:
         members = [m for m in archive.namelist() if Path(m).name == file_name]
         assert len(members) == 1, (
             f"Expected one {file_name} in iedb.zip, found {len(members)}"

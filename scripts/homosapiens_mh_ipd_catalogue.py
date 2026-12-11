@@ -8,10 +8,13 @@ import script_utility
 
 
 def main() -> None:
+    print("Fetching IPD provenance...")
+    ipd_provenance = get_ipd_provenance()
+
     print("Fetching HLA allele data from IPD...")
     valid_allele_tree = get_hla_alleles_tree()
     script_utility.save_as_json(
-        {"provenance": get_ipd_provenance(), "symbols": valid_allele_tree},
+        {"provenance": ipd_provenance, "symbols": valid_allele_tree},
         "homosapiens_mh_ipd_symbols.json",
     )
 
