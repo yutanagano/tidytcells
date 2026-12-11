@@ -28,6 +28,9 @@ class TestStandardize:
         assert result.error is None
         assert result.symbol == "IGHV1/OR15-1*01"
         assert result.species == "homosapiens"
+        assert result.germline_database["source"] == "IMGT"
+        assert "resource" in result.germline_database
+        assert "version" in result.germline_database
 
     @pytest.mark.parametrize(
         ("symbol", "expected"),
