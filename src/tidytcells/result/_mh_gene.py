@@ -146,7 +146,7 @@ class MhGene:
     @property
     def mh_database(self) -> dict | None:
         """
-        The MH database that was used to standardize this receptor gene.
+        The MH database that was used to standardize this MH gene.
         The return value will contain a dictionary specifying the source (``"MRO"`` / ``"IPD"``), resource and version number.
         """
         return self._mh_database
