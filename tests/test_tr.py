@@ -29,6 +29,9 @@ class TestStandardize:
         assert result.symbol == "TRBV20/OR9-2*01"
         assert result.species == "homosapiens"
         assert result.gene_type == "V"
+        assert result.germline_database["source"] == "IMGT"
+        assert "resource" in result.germline_database
+        assert "version" in result.germline_database
 
     @pytest.mark.parametrize(
         ("symbol", "expected"),
