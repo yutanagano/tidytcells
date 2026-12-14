@@ -162,7 +162,7 @@ To set parameters across all values, such as standardizing with species *Mus mus
 In this example, TRBV11-2 does not exist for mouse, but TRBV28*01 does.
 
 >>> df["v_mouse"] = df["v_orig"].apply(tt.tr.standardize, species="musmusculus")
->>> df[["v_orig", "v_std", "v_mouse"]]
+>>> df[["v_orig", "v_std", "v_mouse"]]  # doctest: +NORMALIZE_WHITESPACE
          v_orig      v_std    v_mouse
 0      TRbV11-2   TRBV11-2
 1  TCRBV28S1*01  TRBV28*01  TRBV28*01
