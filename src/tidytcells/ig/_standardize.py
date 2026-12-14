@@ -77,12 +77,12 @@ def standardize(
 
         >>> tt.ig.standardize("IGHV1-2*01").symbol
         'IGHV1-2*01'
-        >>> tt.ig.standardize("IGHV1-2").allele
+        >>> print(tt.ig.standardize("IGHV1-2").allele)
         None
         >>> tt.ig.standardize("IGHV1-2").gene
-        'IGHV1-12'
+        'IGHV1-2'
         >>> tt.ig.standardize("IGHV1-2").symbol
-        'IGHV1-12'
+        'IGHV1-2'
 
         Non-standardized input strings will intelligently be corrected to IMGT-compliant gene / allele symbols.
 
@@ -137,7 +137,7 @@ def standardize(
         >>> result.get_all_alleles(enforce_functional=True)
         []
         >>> result.get_all_alleles(enforce_functional=False)
-        ['IGHV1-67*02', 'IGHV1-67*03', 'IGHV1-67*01']
+        ['IGHV1-67*01', 'IGHV1-67*02', 'IGHV1-67*03']
 
         Utility method 'get_aa_sequences' can be used to retrieve known amino acid sequences per allele.
         Using sequence_type 'ALL' shows all available sequence data for each allele.
@@ -148,15 +148,10 @@ def standardize(
         >>> result.get_aa_sequences(sequence_type="CDR2")
         {'IGHV1-3*01': 'INAGNGNT'}
         >>> result = tt.ig.standardize("IGLJ3")
-        >>> result.get_aa_sequences(sequence_type="ALL")
-        {
-        'IGLJ3*01': {
-            'functionality': 'F', 'J-REGION': 'VVFGGGTKLTVL', 'J-MOTIF': 'FGGG'
-            },
-        'IGLJ3*02': {
-            'functionality': 'F', 'J-REGION': 'WVFGGGTKLTVL', 'J-MOTIF': 'FGGG'
-            }
-        }
+        >>> for allele, seqs in result.get_aa_sequences(sequence_type="ALL").items():
+        ...     print(allele, seqs["J-REGION"])
+        IGLJ3*01 VVFGGGTKLTVL
+        IGLJ3*02 WVFGGGTKLTVL
 
 
     .. topic:: Decision Logic

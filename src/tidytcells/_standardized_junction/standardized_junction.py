@@ -456,7 +456,7 @@ class JunctionStandardizer:
         if len(corrected_seqs) > 1:
             self.ambiguous_j_seqs = sorted(corrected_seqs)
             self.reasons_invalid.append(
-                f"J side reconstruction ambiguous: {corrected_seqs}"
+                f"J side reconstruction ambiguous: {self.ambiguous_j_seqs}"
             )
             return seq, None
 
@@ -535,7 +535,7 @@ class JunctionStandardizer:
         if len(corrected_seqs) > 1:
             self.ambiguous_v_seqs = sorted(corrected_seqs)
             self.reasons_invalid.append(
-                f"V side reconstruction ambiguous: {corrected_seqs}"
+                f"V side reconstruction ambiguous: {self.ambiguous_v_seqs}"
             )
             return seq, None
 

@@ -100,8 +100,9 @@ class Junction:
 
     @property
     def j_gene_match(self) -> str | None:
-        """The closest matching J gene(s) that were used to validate or reconstruct the CDR3 junction.
-        If multiple J genes have an identical matching score, the returned gene names will be separated by ', '.
+        """The closest matching J allele(s) that were used to validate or reconstruct the CDR3 junction.
+        Alleles with identical sequence information are grouped together; if multiple alleles have an
+        identical matching score, the returned allele symbols will be separated by ', '.
         """
         return self._j_gene_match
 
@@ -112,8 +113,9 @@ class Junction:
 
     @property
     def v_gene_match(self) -> str | None:
-        """The closest matching V gene(s) that were used to validate or reconstruct the CDR3 junction.
-        If multiple V genes have an identical matching score, the returned gene names will be separated by ', '.
+        """The closest matching V allele(s) that were used to validate or reconstruct the CDR3 junction.
+        Alleles with identical sequence information are grouped together; if multiple alleles have an
+        identical matching score, the returned allele symbols will be separated by ', '.
         """
         return self._v_gene_match
 
