@@ -5,7 +5,7 @@ Usage
 -------------------------------
 
 :py:mod:`tidytcells` is comprised of several modules, each of which provide a set of functions that help process a particular type of data that
-bioinformaticians working on T cell receptor (TR), Major Histocompatibility (MH) or Immunoglobulin (IG) data may come accross.
+bioinformaticians working on T cell receptor (TR), Major Histocompatibility (MH) or Immunoglobulin (IG) data may come across.
 
 The submodules are:
 
@@ -34,7 +34,7 @@ The submodules are:
     See :ref:`junction-standardization` for an overview.
 
 
-For ease of use, function APIs are standardized accross modules wherever possible- for example, each module has a function named ``standardize`` (see below) which standardizes data to standardized nomenclature from `IMGT/GENE-DB <https://www.imgt.org/genedb/>`_, `OGRDB <https://ogrdb.airr-community.org/>`_, `IPD-IMGT/HLA <https://www.ebi.ac.uk/ipd/imgt/hla/>`_ and `MRO <https://github.com/IEDB/MRO>`_.
+For ease of use, function APIs are standardized across modules wherever possible; for example, each module has a function named ``standardize`` (see below) which standardizes data to standardized nomenclature from `IMGT/GENE-DB <https://www.imgt.org/genedb/>`_, `OGRDB <https://ogrdb.airr-community.org/>`_, `IPD-IMGT/HLA <https://www.ebi.ac.uk/ipd/imgt/hla/>`_ and `MRO <https://github.com/IEDB/MRO>`_.
 Refer to :ref:`here <api>` for a full review of :py:mod:`tidytcells`' API.
 
 
@@ -68,7 +68,7 @@ False
 >>> result.attempted_fix
 'TRBV1'
 
-Results objects also provide useful result-specific properties and utility functions.
+Result objects also provide useful result-specific properties and utility functions.
 See the :py:class:`~tidytcells.result.ReceptorGene`, :py:class:`~tidytcells.result.Junction` and :py:class:`~tidytcells.result.MhGene` classes for the full overview.
 For example, TR/IG results can retrieve all alleles belonging to the standardized symbol, along with their amino acid sequence:
 
@@ -199,7 +199,7 @@ This can be used during junction standardization, where the standardized V and J
 1    CASSLGQSGANVLTF  CASSLGQSGANVLTF
 2       ASSDWGSNYGYT   CASSDWGSNYGYTF
 
-For more complete documentations of the ``standardize`` functions, refer to :ref:`the api reference <api>`.
+For more complete documentation of the ``standardize`` functions, refer to :ref:`the api reference <api>`.
 
 Querying genes and alleles
 --------------------------

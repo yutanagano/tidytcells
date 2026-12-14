@@ -18,7 +18,7 @@ tidytcells: Standardize TR/IG/MH data
 :py:mod:`tidytcells` is a lightweight python package that cleans and standardizes T cell receptor (TR), Immunoglobulin (IG) and Major Histocompatibility (MH) gene names, as well as TR/IG junction sequences.
 Gene names are standardized to established reference nomenclature (`IMGT/GENE-DB <https://www.imgt.org/genedb/>`_ or `OGRDB <https://ogrdb.airr-community.org/>`_ for TR/IG genes, `MRO <https://github.com/IEDB/MRO>`_ or `IPD-IMGT/HLA <https://www.ebi.ac.uk/ipd/imgt/hla/>`_ for MH genes).
 The main purpose of the package is to solve the problem of parsing and collating together non-standardized TR/IG datasets.
-It is often difficult to compile such data from multiple sources because the formats/nomenclature of how each dataset encodes gene names and junctions are slightly different, or even inconsistent within themselves.
+It is often difficult to compile such data from multiple sources because the formats/nomenclature of how each dataset encodes gene names and junctions are slightly different, or even internally inconsistent.
 :py:mod:`tidytcells` can ameliorate this issue by auto-correcting and auto-standardizing your data!
 
 .. tip::
@@ -42,7 +42,7 @@ Contents
    contribute
 
 Indices and tables
-==================
+------------------
 
 * :ref:`genindex`
 * :ref:`modindex`
