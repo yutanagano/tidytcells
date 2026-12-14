@@ -77,7 +77,7 @@ def standardize(
 
         >>> tt.tr.standardize("TRAV1-1*01").symbol
         'TRAV1-1*01'
-        >>> tt.tr.standardize("TRAV1-1").allele
+        >>> print(tt.tr.standardize("TRAV1-1").allele)
         None
         >>> tt.tr.standardize("TRAV1-1").gene
         'TRAV1-1'
@@ -136,8 +136,8 @@ def standardize(
         >>> result = tt.tr.standardize("TRAV15")
         >>> result.get_all_alleles(enforce_functional=True)
         []
-        >>> result.get_all_alleles(enforce_functional=True)
-        ['TRAV15*02', 'TRAV15*03', 'TRAV15*01']
+        >>> result.get_all_alleles(enforce_functional=False)
+        ['TRAV15*01', 'TRAV15*02', 'TRAV15*03']
 
         Utility method 'get_aa_sequences' can be used to retrieve known amino acid sequences per allele.
         Using sequence_type 'ALL' shows all available sequence data for each allele.
@@ -148,15 +148,10 @@ def standardize(
         >>> result.get_aa_sequences(sequence_type="CDR2")
         {'TRAV1-1*01': 'NALDGL'}
         >>> result = tt.tr.standardize("TRAJ15")
-        >>> result.get_aa_sequences(sequence_type="ALL")
-        {
-        'TRAJ15*01': {
-            'functionality': 'F', 'J-REGION': 'NQAGTALIFGKGTTLSVSS', 'J-MOTIF': 'FGKG'
-            },
-        'TRAJ15*02': {
-            'functionality': 'F', 'J-REGION': 'NQAGTALIFGKGTHLSVSS', 'J-MOTIF': 'FGKG'
-            }
-        }
+        >>> for allele, seqs in result.get_aa_sequences(sequence_type="ALL").items():
+        ...     print(allele, seqs["J-REGION"])
+        TRAJ15*01 NQAGTALIFGKGTTLSVSS
+        TRAJ15*02 NQAGTALIFGKGTHLSVSS
 
 
     .. topic:: Decision Logic
