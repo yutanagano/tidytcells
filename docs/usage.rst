@@ -182,30 +182,30 @@ For example, given a table of TR/junction data:
 ...     columns=["v_orig", "junction_orig", "j_orig"]
 ... )
 >>> df
-         v_orig      junction_orig      j_orig
-0      TRbV11-2  CASSYSNQPQHFGDGTR  trbj1-5*01
-1    TCRBV28*01    CASSLGQSGANVLTF  TRBJ2-6*01
-2       unknown       ASSDWGSNYGYT  TRBJ1-2*01
+       v_orig      junction_orig      j_orig
+0    TRbV11-2  CASSYSNQPQHFGDGTR  trbj1-5*01
+1  TCRBV28*01    CASSLGQSGANVLTF  TRBJ2-6*01
+2     unknown       ASSDWGSNYGYT  TRBJ1-2*01
 
 One can apply the ``standardize`` functions from :py:mod:`tidytcells` over the whole table at once.
 Use 'map' for standardization with default parameters.
 
 >>> df[["v_std", "j_std"]] = df[["v_orig", "j_orig"]].map(tt.tr.standardize)
 >>> df[["v_orig", "v_std", "j_orig", "j_std"]]
-         v_orig      v_std      j_orig       j_std
-0      TRbV11-2   TRBV11-2  trbj1-5*01  TRBJ1-5*01
-1    TCRBV28*01  TRBV28*01  TRBJ2-6*01  TRBJ2-6*01
-2       unknown             TRBJ1-2*01  TRBJ1-2*01
+       v_orig      v_std      j_orig       j_std
+0    TRbV11-2   TRBV11-2  trbj1-5*01  TRBJ1-5*01
+1  TCRBV28*01  TRBV28*01  TRBJ2-6*01  TRBJ2-6*01
+2     unknown             TRBJ1-2*01  TRBJ1-2*01
 
 To set parameters across all values, such as standardizing with species *Mus musculus*, 'apply' can be used.
 In this example, TRBV11-2 does not exist for mouse, but TRBV28*01 does.
 
 >>> df["v_mouse"] = df["v_orig"].apply(tt.tr.standardize, species="musmusculus")
 >>> df[["v_orig", "v_std", "v_mouse"]]  # doctest: +NORMALIZE_WHITESPACE
-         v_orig      v_std    v_mouse
-0      TRbV11-2   TRBV11-2
-1    TCRBV28*01  TRBV28*01  TRBV28*01
-2       unknown
+       v_orig      v_std    v_mouse
+0    TRbV11-2   TRBV11-2
+1  TCRBV28*01  TRBV28*01  TRBV28*01
+2     unknown
 
 Note that these standardized values contain results objects from which individual properties can be retrieved,
 with 'symbol' always containing the highest available precision:
@@ -215,10 +215,10 @@ with 'symbol' always containing the highest available precision:
 >>> df["v_gene"] = df["v_std"].apply(lambda v_std: v_std.gene)
 >>> df["v_subgroup"] = df["v_std"].apply(lambda v_std: v_std.subgroup)
 >>> df[["v_orig", "v_symbol", "v_allele", "v_gene", "v_subgroup"]]
-         v_orig   v_symbol   v_allele    v_gene v_subgroup
-0      TRbV11-2   TRBV11-2        NaN  TRBV11-2     TRBV11
-1    TCRBV28*01  TRBV28*01  TRBV28*01    TRBV28     TRBV28
-2       unknown        NaN        NaN       NaN        NaN
+       v_orig   v_symbol   v_allele    v_gene v_subgroup
+0    TRbV11-2   TRBV11-2        NaN  TRBV11-2     TRBV11
+1  TCRBV28*01  TRBV28*01  TRBV28*01    TRBV28     TRBV28
+2     unknown        NaN        NaN       NaN        NaN
 
 For full control over the input parameters, the ``standardize`` functions can be wrapped in a lambda expression.
 This can be used during junction standardization, where the standardized V and J symbols are different for each junction:
