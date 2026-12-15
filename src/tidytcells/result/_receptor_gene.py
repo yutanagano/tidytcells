@@ -145,7 +145,7 @@ class ReceptorGene:
 
     def get_nomenclature_ambiguities(self) -> dict | None:
         """
-        If ambiguous nomenclature mappings exist (e.g., TR V gene 9S1 in Arden and Boysen nomenclatures
+        If ambiguous nomenclature mappings exist (e.g., TR V gene 9S1 in Arden and Wei nomenclatures
         map to IMGT TRBV3-1), this returns all IMGT name mappings. If no such ambiguity exists,
         this returns ``None``.
 
@@ -155,7 +155,7 @@ class ReceptorGene:
             A dictionary where the keys are IMGT names from clashing nomenclatures, if the
             original input had been interpreted as another nomenclature (e.g., "TRBV3-1").
             The dict values list the other nomenclatures and the matched gene names from
-            that nomenclature (e.g., ["Arden: 9S1", "Boysen: 9S1"])
+            that nomenclature (e.g., ["Arden: 9S1", "Wei: 9S1"])
         """
         ambiguities = {}
 

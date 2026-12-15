@@ -45,7 +45,7 @@ Each submodule provides a ``standardize`` function (``standardise`` is a valid a
 It returns a result object giving access to the standardized symbol and further information:
 
 >>> import tidytcells as tt
->>> result = tt.tr.standardize("TCRBV28S1*01")
+>>> result = tt.tr.standardize("TCRBV28*01")
 >>> result.symbol
 'TRBV28*01'
 >>> result.gene
@@ -77,6 +77,8 @@ For example, TR/IG results can retrieve all alleles belonging to the standardize
 ['IGHV3-23*01', 'IGHV3-23*02', 'IGHV3-23*03', 'IGHV3-23*04', 'IGHV3-23*05', 'IGHV3-23D*01']
 >>> result.get_aa_sequences(sequence_type="CDR2")
 {'IGHV3-23*01': 'ISGSGGST', 'IGHV3-23*02': 'ISGSGGST', 'IGHV3-23*03': 'IYSGGSST', 'IGHV3-23*04': 'ISGSGGST', 'IGHV3-23*05': 'IYSSGSST', 'IGHV3-23D*01': 'ISGSGGST'}
+
+See also :ref:`nomenclature-ambiguities` for detecting V gene nomenclature ambiguities.
 
 
 .. _junction-standardization:
@@ -124,6 +126,43 @@ Sequencing errors in the conserved residues can additionally be corrected with `
 For all parameters and a detailed overview of the decision logic, see :py:func:`tidytcells.junction.standardize`.
 
 
+.. _nomenclature-ambiguities:
+
+Detecting V gene nomenclature ambiguities
+-----------------------------------------
+
+Besides IMGT, several older V gene nomenclatures exist. The mapping between these nomenclatures can be non-trivial,
+as the same family and gene numbers can refer to different genes across nomenclatures.
+For instance, TRBV 6S3 refers to TRBV7-6 in Arden et al., but to TRBV7-8 in Wei et al.
+
+``tidytcells`` attempts to interpret the symbol as IMGT numbering, but the :py:class:`~tidytcells.result.ReceptorGene` results
+report which IMGT genes the input would refer to had it been interpreted as another nomenclature.
+Only readings that clash with the IMGT interpretation are reported; if there are none, ``None`` is returned:
+
+
+>>> result = tt.tr.standardize("TRBV6-3")
+>>> result.symbol
+'TRBV6-3'
+>>> result.get_nomenclature_ambiguities()
+{'TRBV7-6': ['Arden: 6S3'], 'TRBV7-8': ['Wei: 6S3']}
+>>> print(tt.tr.standardize("TRAV7").get_nomenclature_ambiguities())
+None
+
+
+The lookup is based on the numbers in the original input, so it also works for genes that exist in another nomenclature but not in IMGT.
+For example, mouse TRBV5-2 does not exist in IMGT, and likely originates from the Wilson or Arden nomenclature, both of which map to TRBV12-1:
+
+>>> result = tt.tr.standardize("TRBV5-2", species="musmusculus")
+>>> result.error
+'Unrecognized gene name'
+>>> result.get_nomenclature_ambiguities()
+{'TRBV12-1': ['Wilson: 5.2', 'Arden: 5S2']}
+
+This is currently implemented for human and mouse TR genes, and human IG genes, based on the IMGT correspondence tables between nomenclatures [#scaviner2000]_ [#bosc2003]_ [#lefranc2001]_.
+
+.. [#scaviner2000] Scaviner, D. and Lefranc, M.-P., *Exp. Clin. Immunogenet.*, 17, 83-96 (2000). `PMID: 10810225 <https://pubmed.ncbi.nlm.nih.gov/10810225/>`_
+.. [#bosc2003] Bosc, N. and Lefranc, M.-P., *Dev. Comp. Immunol.*, 27, 465-497 (2003). `PMID: 12697305 <https://pubmed.ncbi.nlm.nih.gov/12697305/>`_
+.. [#lefranc2001] Lefranc, M.-P. and Lefranc, G., `The Immunoglobulin FactsBook <https://www.imgt.org/IMGTindex/factsbook.php>`_, Academic Press, Harcourt, 458 pages (2001). 012441351
 
 Standardizing tabular data with :py:mod:`tidytcells` and `pandas <https://pandas.pydata.org/>`_
 ---------------------------------------------------------------------------------------------------------------
@@ -136,8 +175,8 @@ For example, given a table of TR/junction data:
 >>> import pandas as pd
 >>> df = pd.DataFrame(
 ...     data=[
-...         ["TRbV11-2",    "CASSYSNQPQHFGDGTR", "trbj1-5*01"],
-...         ["TCRBV28S1*01", "CASSLGQSGANVLTF",      "TRBJ2-6*01"],
+...         ["TRbV11-2",     "CASSYSNQPQHFGDGTR",    "trbj1-5*01"],
+...         ["TCRBV28*01",   "CASSLGQSGANVLTF",      "TRBJ2-6*01"],
 ...         ["unknown",      "ASSDWGSNYGYT",         "TRBJ1-2*01"]
 ...     ],
 ...     columns=["v_orig", "junction_orig", "j_orig"]
@@ -145,7 +184,7 @@ For example, given a table of TR/junction data:
 >>> df
          v_orig      junction_orig      j_orig
 0      TRbV11-2  CASSYSNQPQHFGDGTR  trbj1-5*01
-1  TCRBV28S1*01    CASSLGQSGANVLTF  TRBJ2-6*01
+1    TCRBV28*01    CASSLGQSGANVLTF  TRBJ2-6*01
 2       unknown       ASSDWGSNYGYT  TRBJ1-2*01
 
 One can apply the ``standardize`` functions from :py:mod:`tidytcells` over the whole table at once.
@@ -155,7 +194,7 @@ Use 'map' for standardization with default parameters.
 >>> df[["v_orig", "v_std", "j_orig", "j_std"]]
          v_orig      v_std      j_orig       j_std
 0      TRbV11-2   TRBV11-2  trbj1-5*01  TRBJ1-5*01
-1  TCRBV28S1*01  TRBV28*01  TRBJ2-6*01  TRBJ2-6*01
+1    TCRBV28*01  TRBV28*01  TRBJ2-6*01  TRBJ2-6*01
 2       unknown             TRBJ1-2*01  TRBJ1-2*01
 
 To set parameters across all values, such as standardizing with species *Mus musculus*, 'apply' can be used.
@@ -165,7 +204,7 @@ In this example, TRBV11-2 does not exist for mouse, but TRBV28*01 does.
 >>> df[["v_orig", "v_std", "v_mouse"]]  # doctest: +NORMALIZE_WHITESPACE
          v_orig      v_std    v_mouse
 0      TRbV11-2   TRBV11-2
-1  TCRBV28S1*01  TRBV28*01  TRBV28*01
+1    TCRBV28*01  TRBV28*01  TRBV28*01
 2       unknown
 
 Note that these standardized values contain results objects from which individual properties can be retrieved,
@@ -178,7 +217,7 @@ with 'symbol' always containing the highest available precision:
 >>> df[["v_orig", "v_symbol", "v_allele", "v_gene", "v_subgroup"]]
          v_orig   v_symbol   v_allele    v_gene v_subgroup
 0      TRbV11-2   TRBV11-2        NaN  TRBV11-2     TRBV11
-1  TCRBV28S1*01  TRBV28*01  TRBV28*01    TRBV28     TRBV28
+1    TCRBV28*01  TRBV28*01  TRBV28*01    TRBV28     TRBV28
 2       unknown        NaN        NaN       NaN        NaN
 
 For full control over the input parameters, the ``standardize`` functions can be wrapped in a lambda expression.
