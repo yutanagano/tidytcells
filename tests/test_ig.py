@@ -233,6 +233,11 @@ class TestStandardizeHomoSapiens:
                 ("IGLV1-40", "IGLV1-40", None),
                 ("IGKV1-39", "IGKV1-39", None),
                 ("IGHV1-69", "IGHV1-69", None),
+                ("IGHV1-f", None, {'IGHV1-69-2': ['Deprecated IMGT: IGHV1-f']}),
+                ("IGHV(II)-4-2*01", None, {'IGHV(II)-4-4*01': ['Deprecated IMGT: IGHV(II)-4-2*01']}),
+                ("IGKV1-NL1", None, {'IGKV1D-7-1*01': ['Deprecated IMGT: IGKV1-NL1*01']}),
+                ("IGLV2-NL1*01", None, {'IGLV2-34*02': ['Deprecated IMGT: IGLV2-NL1*01']}),
+                ("IGHV1-69-2", "IGHV1-69-2", None),
         ),
     )
     def test_ambiguous_gene_symbol(self, symbol, expected, expected_ambiguous):

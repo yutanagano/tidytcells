@@ -1,0 +1,159 @@
+{
+    "IGHV": {
+        "1-113": {
+            "IGHV1-18*04": [
+                "Deprecated IMGT: IGHV1S113*01"
+            ]
+        },
+        "1-12": {
+            "IGHV1-69-6*01": [
+                "Deprecated IMGT: IGHV1S12*01"
+            ]
+        },
+        "1-120": {
+            "IGHV1-47-14*01": [
+                "Deprecated IMGT: IGHV1S120*02"
+            ]
+        },
+        "1-122": {
+            "IGHV1-71-12*01": [
+                "Deprecated IMGT: IGHV1S122*01"
+            ]
+        },
+        "1-126": {
+            "IGHV1-47-13*01": [
+                "Deprecated IMGT: IGHV1S126*01"
+            ]
+        },
+        "1-132": {
+            "IGHV1-69-9*01": [
+                "Deprecated IMGT: IGHV1S132*01"
+            ]
+        },
+        "1-136": {
+            "IGHV1-18-22*01": [
+                "Deprecated IMGT: IGHV1S136*01"
+            ]
+        },
+        "1-137": {
+            "IGHV1-69-7*01": [
+                "Deprecated IMGT: IGHV1S137*01"
+            ]
+        },
+        "1-18-84": {
+            "IGHV1-18-58D*01": [
+                "Deprecated IMGT: IGHV1-18-84*01"
+            ]
+        },
+        "1-22": {
+            "IGHV1-47-3*01": [
+                "Deprecated IMGT: IGHV1S22*01"
+            ]
+        },
+        "1-32": {
+            "IGHV1-71-1*01": [
+                "Deprecated IMGT: IGHV1S32*01"
+            ]
+        },
+        "1-44": {
+            "IGHV1-18-62*01": [
+                "Deprecated IMGT: IGHV1S44*01"
+            ]
+        },
+        "1-45": {
+            "IGHV1-18-89*01": [
+                "Deprecated IMGT: IGHV1S45*01"
+            ]
+        },
+        "1-47-26": {
+            "IGHV1-47-12*01": [
+                "Deprecated IMGT: IGHV1-47-26*01"
+            ]
+        },
+        "1-47-35": {
+            "IGHV1-47-4*01": [
+                "Deprecated IMGT: IGHV1-47-35*01"
+            ]
+        },
+        "1-53": {
+            "IGHV1-47-22*01": [
+                "Deprecated IMGT: IGHV1S53*03"
+            ],
+            "IGHV1-71-15*01": [
+                "Deprecated IMGT: IGHV1S53*02"
+            ]
+        },
+        "1-65": {
+            "IGHV1-69-4*01": [
+                "Deprecated IMGT: IGHV1S65*01"
+            ]
+        },
+        "1-67": {
+            "IGHV1-47-10*01": [
+                "Deprecated IMGT: IGHV1S67*02"
+            ]
+        },
+        "1-68": {
+            "IGHV1-47-9*01": [
+                "Deprecated IMGT: IGHV1S68*02"
+            ]
+        },
+        "1-72": {
+            "IGHV1-71-3*01": [
+                "Deprecated IMGT: IGHV1S72*01"
+            ]
+        },
+        "1-75": {
+            "IGHV1-69-3*01": [
+                "Deprecated IMGT: IGHV1S75*01"
+            ]
+        },
+        "1-82": {
+            "IGHV1-47-11*01": [
+                "Deprecated IMGT: IGHV1S82*01"
+            ]
+        },
+        "10-3": {
+            "IGHV10-1-2*01": [
+                "Deprecated IMGT: IGHV10S3*01"
+            ]
+        },
+        "5-12": {
+            "IGHV5-6-5*01": [
+                "Deprecated IMGT: IGHV5S12*01"
+            ]
+        },
+        "5-4": {
+            "IGHV5-9-2*01": [
+                "Deprecated IMGT: IGHV5S4*02"
+            ]
+        },
+        "5-9": {
+            "IGHV5-9-1*01": [
+                "Deprecated IMGT: IGHV5S9*01"
+            ]
+        },
+        "8-2": {
+            "IGHV8-13-1*01": [
+                "Deprecated IMGT: IGHV8S2*01"
+            ]
+        },
+        "8-4-12": {
+            "IGHV8-4-8*01": [
+                "Deprecated IMGT: IGHV8-4-12*01"
+            ]
+        },
+        "8-4-16": {
+            "IGHV8-4-2*01": [
+                "Deprecated IMGT: IGHV8-4-16*01"
+            ]
+        }
+    },
+    "IGKV": {
+        "(III)-25-1": {
+            "IGKV3-25-1*01": [
+                "Deprecated IMGT: IGKV(III)-25-1*01"
+            ]
+        }
+    }
+}

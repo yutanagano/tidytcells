@@ -1,6 +1,6 @@
-import re
 from tidytcells._resources import IG_SYMBOLS_BY_SP_DB, TR_SYMBOLS_BY_SP_DB, TR_AMBIGUOUS_NOMENCLATURES, IG_AMBIGUOUS_NOMENCLATURES
 from tidytcells._utils.alignment import get_compatible_symbols
+from tidytcells._utils.ambiguous_nomenclatures import parse_gene_designations
 
 LEGAL_LOCI = {"TRA", "TRB", "TRG", "TRD", "TRA/D", "IGH", "IGL", "IGK"}
 
@@ -12,10 +12,10 @@ def _get_allele_data(allele_tree: dict, allele_symbol: str) -> dict:
     gene_name, allele_designation = allele_symbol.split("*")
     return allele_tree[gene_name][allele_designation]
 
-def _get_ambiguous_nomenclatures(species: str, receptor_type: str, locus: str, gene_type: str, gene_number: str) -> dict:
+def _get_ambiguous_nomenclatures(species: str, receptor_type: str, locus: str, gene_type: str, gene_designation: str) -> dict:
     registry = TR_AMBIGUOUS_NOMENCLATURES if receptor_type == "TR" else IG_AMBIGUOUS_NOMENCLATURES
 
-    return registry[species].get(f"{locus}{gene_type}", {}).get(gene_number, {})
+    return registry[species].get(f"{locus}{gene_type}", {}).get(gene_designation, {})
 
 
 class ReceptorGene:
@@ -146,8 +146,9 @@ class ReceptorGene:
     def get_nomenclature_ambiguities(self) -> dict | None:
         """
         If ambiguous nomenclature mappings exist (e.g., TR V gene 9S1 in Arden and Wei nomenclatures
-        map to IMGT TRBV3-1), this returns all IMGT name mappings. If no such ambiguity exists,
-        this returns ``None``.
+        map to IMGT TRBV3-1, or renamed IMGT alleles such as IGKV1D-7-1*01 to IGKV1-NL1*01),
+        this returns all IMGT name mappings.
+        If no such ambiguity exists, this returns ``None``.
 
         Returns
         -------
@@ -159,19 +160,13 @@ class ReceptorGene:
         """
         ambiguities = {}
 
-        gene_groups = re.findall(r"(\d+)(?:D?[-.S](\d+))?", self._original_input.split("*")[0])
+        locus_list = ["TRA", "TRD"] if self.locus == "TRA/D" else [self.locus]
 
-        for gene_group in gene_groups:
-            gene_number = str(int(gene_group[0]))
-
-            if gene_group[1] != "":
-                gene_number += f"-{int(gene_group[1])}"
-
-            locus_list = ["TRA", "TRD"] if self.locus == "TRA/D" else [self.locus]
+        for gene_designation in parse_gene_designations(self._original_input):
 
             for locus_item in locus_list:
                 nc_result = _get_ambiguous_nomenclatures(
-                    self.species, self.receptor_type, locus_item, self.gene_type, gene_number
+                    self.species, self.receptor_type, locus_item, self.gene_type, gene_designation
                 )
 
                 for imgt_name, nomenclatures in nc_result.items():

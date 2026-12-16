@@ -1,4 +1,63 @@
 {
+    "IGHV": {
+        "(II)-23-2": {
+            "IGHV(II)-22-1D*01": [
+                "Deprecated IMGT: IGHV(II)-23-2*01"
+            ]
+        },
+        "(II)-30-51": {
+            "IGHV(II)-33-1*02": [
+                "Deprecated IMGT: IGHV(II)-30-51*02"
+            ]
+        },
+        "(II)-4-2": {
+            "IGHV(II)-4-4*01": [
+                "Deprecated IMGT: IGHV(II)-4-2*01"
+            ]
+        },
+        "1-C": {
+            "IGHV1-38-4": [
+                "Deprecated IMGT: IGHV1-c"
+            ]
+        },
+        "1-F": {
+            "IGHV1-69-2": [
+                "Deprecated IMGT: IGHV1-f"
+            ]
+        },
+        "3-D": {
+            "IGHV3-38-3": [
+                "Deprecated IMGT: IGHV3-d"
+            ]
+        },
+        "3-G": {
+            "IGHV3-71": [
+                "Deprecated IMGT: IGHV3-g"
+            ]
+        },
+        "3-H": {
+            "IGHV3-69-1": [
+                "Deprecated IMGT: IGHV3-h"
+            ]
+        },
+        "4-B": {
+            "IGHV4-38-2": [
+                "Deprecated IMGT: IGHV4-b"
+            ]
+        },
+        "5-A": {
+            "IGHV5-10-1": [
+                "Deprecated IMGT: IGHV5-a"
+            ]
+        }
+    },
+    "IGKV": {
+        "1-NL1": {
+            "IGKV1D-7-1*01": [
+                "Deprecated IMGT: IGKV1-NL1*01"
+            ]
+        }
+    },
     "IGLV": {
         "1-1": {
             "IGLV2-5": [
@@ -248,6 +307,11 @@
         "2-9": {
             "IGLV3-13": [
                 "Kawasaki: 2-9P"
+            ]
+        },
+        "2-NL1": {
+            "IGLV2-34*02": [
+                "Deprecated IMGT: IGLV2-NL1*01"
             ]
         },
         "3-1": {

@@ -158,11 +158,13 @@ For example, mouse TRBV5-2 does not exist in IMGT, and likely originates from th
 >>> result.get_nomenclature_ambiguities()
 {'TRBV12-1': ['Wilson: 5.2', 'Arden: 5S2']}
 
-This is currently implemented for human and mouse TR genes, and human IG genes, based on the IMGT correspondence tables between nomenclatures [#scaviner2000]_ [#bosc2003]_ [#lefranc2001]_.
+This is currently implemented for human and mouse TR genes, and human IG genes, based on the IMGT correspondence tables between nomenclatures [#scaviner2000]_ [#bosc2003]_ [#lefranc2001]_ and [IMGT/GENE-DB data updates](https://www.imgt.org/IMGTgenedbdoc/dataupdates.html).
 
 .. [#scaviner2000] Scaviner, D. and Lefranc, M.-P., *Exp. Clin. Immunogenet.*, 17, 83-96 (2000). `PMID: 10810225 <https://pubmed.ncbi.nlm.nih.gov/10810225/>`_
 .. [#bosc2003] Bosc, N. and Lefranc, M.-P., *Dev. Comp. Immunol.*, 27, 465-497 (2003). `PMID: 12697305 <https://pubmed.ncbi.nlm.nih.gov/12697305/>`_
 .. [#lefranc2001] Lefranc, M.-P. and Lefranc, G., `The Immunoglobulin FactsBook <https://www.imgt.org/IMGTindex/factsbook.php>`_, Academic Press, Harcourt, 458 pages (2001). 012441351
+
+
 
 Standardizing tabular data with :py:mod:`tidytcells` and `pandas <https://pandas.pydata.org/>`_
 ---------------------------------------------------------------------------------------------------------------
