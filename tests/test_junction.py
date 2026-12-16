@@ -1,5 +1,6 @@
 import pytest
 from tidytcells import junction, config
+from tidytcells._resources import TR_SYMBOLS_BY_SP_DB
 
 
 class Teststandardize:
@@ -483,3 +484,32 @@ class Teststandardize:
             assert result.error is not None
             assert len(result.error) > 0
             assert str(result) == ""
+
+
+class TestMissingVRegion:
+    @pytest.mark.parametrize(
+        "allele_data",
+        (
+            {"functionality": "F"},
+            {"FR3-IMGT": "CASS", "functionality": "F"},
+        ),
+    )
+    def test_v_allele_without_v_region_is_treated_as_no_sequence_data(
+        self, monkeypatch, allele_data
+    ):
+        symbols = TR_SYMBOLS_BY_SP_DB["homosapiens"]["IMGT"]["symbols"]
+        monkeypatch.setitem(symbols["TRBV1"], "01", allele_data)
+
+        result = junction.standardize(
+            "CASSPGGADRRIDGYTF",
+            locus="TR",
+            v_symbol="TRBV1*01",
+            enforce_functional_v=False,
+        )
+
+        assert not result.is_standardized
+        assert (
+            "no sequence information known for TRBV1*01 (homosapiens)"
+            in result.error
+        )
+        assert result.junction is None
