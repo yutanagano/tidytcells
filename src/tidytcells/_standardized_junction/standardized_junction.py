@@ -145,6 +145,9 @@ class JunctionStandardizer:
         allele_data =  {field: allele_data[field] for field in allele_field_subset if field in allele_data}
 
         if gene == "V":
+            if "V-REGION" not in allele_data:
+                return None
+
             v_region_full = allele_data.pop("V-REGION")
             allele_data["V-REGION-SHORT"] = v_region_full
 
@@ -200,10 +203,11 @@ class JunctionStandardizer:
             )
 
             # if all alleles for one gene have the same sequence info, collapse the gene to 1 dict item
-            aas_per_allele = {
-                ext_symbol: self._get_allele_data(ext_symbol, gene)
-                for ext_symbol in allele_symbols
-            }
+            aas_per_allele = {}
+            for ext_symbol in allele_symbols:
+                allele_data = self._get_allele_data(ext_symbol, gene)
+                if allele_data is not None:
+                    aas_per_allele[ext_symbol] = allele_data
             aas_per_gene = collapse_alleles_with_same_aa(aas_per_allele)
             aa_dict.update(aas_per_gene)
 
