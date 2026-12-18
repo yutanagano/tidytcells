@@ -2,7 +2,7 @@
     "provenance": {
         "source": "IMGT",
         "resource": "IMGT/GENE-DB",
-        "version": "202646-7"
+        "version": "202650-7"
     },
     "symbols": {
         "TRAC": {
@@ -17,10 +17,19 @@
             "01": {
                 "functionality": "P",
                 "J-REGION": "CADSCSIFP"
+            },
+            "02": {
+                "functionality": "P",
+                "J-REGION": "VCR*LLHLS"
             }
         },
         "TRAJ11": {
             "01": {
+                "functionality": "F",
+                "J-REGION": "DSGYNKLTFGKGTVLLVSP",
+                "J-MOTIF": "FGKG"
+            },
+            "02": {
                 "functionality": "F",
                 "J-REGION": "DSGYNKLTFGKGTVLLVSP",
                 "J-MOTIF": "FGKG"
@@ -64,10 +73,20 @@
                 "functionality": "F",
                 "J-REGION": "ATSSGQKLVFGQGTILKVYL",
                 "J-MOTIF": "FGQG"
+            },
+            "02": {
+                "functionality": "F",
+                "J-REGION": "ATSSGQKLVFGQGTILKVYL",
+                "J-MOTIF": "FGQG"
             }
         },
         "TRAJ17": {
             "01": {
+                "functionality": "F",
+                "J-REGION": "TNSAGNKLTFGIGTRVLVRP",
+                "J-MOTIF": "FGIG"
+            },
+            "02": {
                 "functionality": "F",
                 "J-REGION": "TNSAGNKLTFGIGTRVLVRP",
                 "J-MOTIF": "FGIG"
@@ -114,6 +133,11 @@
             "02": {
                 "functionality": "F",
                 "J-REGION": "SNYNVLYFGSGSKLTVEP",
+                "J-MOTIF": "FGSG"
+            },
+            "03": {
+                "functionality": "F",
+                "J-REGION": "PNYNVLYFGSGTKLTVEP",
                 "J-MOTIF": "FGSG"
             }
         },
@@ -187,6 +211,11 @@
                 "functionality": "P",
                 "J-REGION": "EFSYSSKLIFGAETKLRNPP",
                 "J-MOTIF": "FGAE"
+            },
+            "02": {
+                "functionality": "ORF",
+                "J-REGION": "EFSYSSKLIFGAETKLRNPP",
+                "J-MOTIF": "FGAE"
             }
         },
         "TRAJ30": {
@@ -237,6 +266,11 @@
                 "functionality": "F",
                 "J-REGION": "SSNTNKVVFGTGTRLQVLP",
                 "J-MOTIF": "FGTG"
+            },
+            "03": {
+                "functionality": "F",
+                "J-REGION": "SSNTDKVVFGTGTRLQVSP",
+                "J-MOTIF": "FGTG"
             }
         },
         "TRAJ35": {
@@ -249,18 +283,32 @@
                 "functionality": "F",
                 "J-REGION": "RQGFASALTFGSGTKVIVLP",
                 "J-MOTIF": "FGSG"
+            },
+            "03": {
+                "functionality": "F",
+                "J-REGION": "QTGFASALTFGSGTKVIVLP",
+                "J-MOTIF": "FGSG"
             }
         },
         "TRAJ36": {
             "01": {
                 "functionality": "P",
                 "J-REGION": "NI*GKKKLVSGTRTRLTIIP"
+            },
+            "02": {
+                "functionality": "P",
+                "J-REGION": "NI*GKKKKLVSGTRTRLTIIP"
             }
         },
         "TRAJ37": {
             "01": {
                 "functionality": "F",
                 "J-REGION": "TGNTGKLIFGLGTTLQVQP",
+                "J-MOTIF": "FGLG"
+            },
+            "02": {
+                "functionality": "F",
+                "J-REGION": "TGNTRKLIFGLGTTLQVQP",
                 "J-MOTIF": "FGLG"
             }
         },
@@ -324,6 +372,11 @@
             "02": {
                 "functionality": "F",
                 "J-REGION": "*QQCPSIWSGNQINSKT"
+            },
+            "03": {
+                "functionality": "F",
+                "J-REGION": "NNNNAPRFGAGTKLTVKP",
+                "J-MOTIF": "FGAG"
             }
         },
         "TRAJ44": {
@@ -331,6 +384,11 @@
                 "functionality": "ORF",
                 "J-REGION": "VTGSGGKLTLGAGTRLQVNL",
                 "J-MOTIF": "LGAG"
+            },
+            "02": {
+                "functionality": "ORF",
+                "J-REGION": "YWQWWKTHFGDWNKTSGQP",
+                "J-MOTIF": "FGDW"
             }
         },
         "TRAJ45": {
@@ -341,7 +399,7 @@
             },
             "02": {
                 "functionality": "F",
-                "J-REGION": "NTGGADRLTFGKGTQLII",
+                "J-REGION": "NTGGADRLTFGKGTQLIIQP",
                 "J-MOTIF": "FGKG"
             }
         },
@@ -387,6 +445,11 @@
                 "functionality": "F",
                 "J-REGION": "GTQVVGQLTFGRGTRLQVYA",
                 "J-MOTIF": "FGRG"
+            },
+            "02": {
+                "functionality": "F",
+                "J-REGION": "GTQVVGQLTFGSGTRLQVYA",
+                "J-MOTIF": "FGSG"
             }
         },
         "TRAJ50": {
@@ -480,6 +543,11 @@
                 "functionality": "P",
                 "J-REGION": "VQN**EIGIFFFGAMTGRLMKLS",
                 "J-MOTIF": "FGAM"
+            },
+            "02": {
+                "functionality": "P",
+                "J-REGION": "GTELIGNWHFFFGAMTGRLMKLS",
+                "J-MOTIF": "FGAM"
             }
         },
         "TRAJ7": {
@@ -497,6 +565,10 @@
             "02": {
                 "functionality": "P",
                 "J-REGION": "THGTWWKPPLGC"
+            },
+            "03": {
+                "functionality": "P",
+                "J-REGION": "TPGTWWKPPLGC"
             }
         },
         "TRAJ9": {
@@ -723,6 +795,15 @@
                 "CDR2-IMGT": "SSTDNKR",
                 "FR3-IMGT": "TEHQGFHATLHKSSSSFHLQKSSAQLSDSALYYC",
                 "V-REGION": "GDSVTQTEGLVTVTEGLPVKLNCTYQTTYLTIAFFWYVQYLNEAPQVLLKSSTDNKRTEHQGFHATLHKSSSSFHLQKSSAQLSDSALYYCALS"
+            },
+            "07": {
+                "functionality": "F",
+                "FR1-IMGT": "GDSVTQTEGLVTVTEGLPVMLNCTYQ",
+                "CDR1-IMGT": "TTYSDVA",
+                "FR2-IMGT": "FFWYVQYLNEAPKLLLR",
+                "CDR2-IMGT": "SSTDNKR",
+                "FR3-IMGT": "TEHQGFHATLHKSSSSFHLQKSSAQLSDSGLYYC",
+                "V-REGION": "GDSVTQTEGLVTVTEGLPVMLNCTYQTTYSDVAFFWYVQYLNEAPKLLLRSSTDNKRTEHQGFHATLHKSSSSFHLQKSSAQLSDSGLYYCALS"
             }
         },
         "TRAV12-2": {
@@ -790,6 +871,15 @@
                 "CDR2-IMGT": "SSTDNKR",
                 "FR3-IMGT": "TEHQGFHATLHKSSSSFHLQKSSAQLSDSALYYC",
                 "V-REGION": "GDSVTQKEGLVTLTEGLPVMLNCTYQTIYSNAFLFWYVHYLNESPRLLLKSSTDNKRTEHQGFHATLHKSSSSFHLQKSSAQLSDSALYYCALS"
+            },
+            "06": {
+                "functionality": "F",
+                "FR1-IMGT": "GDSVTQTEGLVTLTEGLPVMLNCTYQ",
+                "CDR1-IMGT": "TIYSNAF",
+                "FR2-IMGT": "LFWYVHYLNESPRLLLR",
+                "CDR2-IMGT": "SSTDNKR",
+                "FR3-IMGT": "TEHQGFHATLHKSSSSFHLQKSSAQLSDSGLYYC",
+                "V-REGION": "GDSVTQTEGLVTLTEGLPVMLNCTYQTIYSNAFLFWYVHYLNESPRLLLRSSTDNKRTEHQGFHATLHKSSSSFHLQKSSAQLSDSGLYYCALS"
             }
         },
         "TRAV12-4": {
@@ -819,6 +909,15 @@
                 "CDR2-IMGT": "SLEDTK",
                 "FR3-IMGT": "TEHQGFHATLHKSSSSFHLQKSSVQLSDSALYYC",
                 "V-REGION": "LCNGNSITLTVGAPLILNCTSQTPYSDVLL*WYVQHLNKAPQLLPKSLEDTKTEHQGFHATLHKSSSSFHLQKSSVQLSDSALYYCAVG"
+            },
+            "04": {
+                "functionality": "P",
+                "FR1-IMGT": "GLCNGNSITLTVGAPLILNCTYQ",
+                "CDR1-IMGT": "TPYSDVL",
+                "FR2-IMGT": "L*WYVQHLKKAPQLLPK",
+                "CDR2-IMGT": "SLEDTK",
+                "FR3-IMGT": "TEHQGFHATLHKSSSSFHLQKSSVKLSDYYC",
+                "V-REGION": "GLCNGNSITLTVGAPLILNCTYQTPYSDVLL*WYVQHLKKAPQLLPKSLEDTKTEHQGFHATLHKSSSSFHLQKSSVKLSDYYCAVG"
             }
         },
         "TRAV12D-1": {
@@ -1011,6 +1110,15 @@
                 "CDR2-IMGT": "NPSGT",
                 "FR3-IMGT": "KHSGRLTSTTVIKERRSSLHISSSQTTDSGTYLC",
                 "V-REGION": "GQQVQQSPASLVLQEGENAELQCNFSTSLNSMQWFYQRPGGSLVSLFYNPSGTKHSGRLTSTTVIKERRSSLHISSSQTTDSGTYLCALE"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "GQQVQQSPVSLVLQEGENAELQCNFS",
+                "CDR1-IMGT": "TTLNS",
+                "FR2-IMGT": "MQWFYQRPGGRLVRLFY",
+                "CDR2-IMGT": "NPSGT",
+                "FR3-IMGT": "KQSGRLTSTTVTKERRSSLHISSSQITDSGTYLC",
+                "V-REGION": "GQQVQQSPVSLVLQEGENAELQCNFSTTLNSMQWFYQRPGGRLVRLFYNPSGTKQSGRLTSTTVTKERRSSLHISSSQITDSGTYLCAME"
             }
         },
         "TRAV13-2": {
@@ -1040,6 +1148,15 @@
                 "CDR2-IMGT": "NPSGT",
                 "FR3-IMGT": "KHTGRLTSTTVTNERRSSLHISSSQTTDSGTYFC",
                 "V-REGION": "GQQVQQSPASLVLQEGENAELQCNFSSTATRLQWFYQHPGGRLVSLFYNPSGTKHTGRLTSTTVTNERRSSLHISSSQTTDSGTYFCAID"
+            },
+            "04": {
+                "functionality": "F",
+                "FR1-IMGT": "GQQVQQSPASLVLQEGENAELQCNFS",
+                "CDR1-IMGT": "STATR",
+                "FR2-IMGT": "LQWFYQHPGGRLVSLFY",
+                "CDR2-IMGT": "NPSGT",
+                "FR3-IMGT": "KHTGRLTSTTVTNERRGSLHISSSQTTDSGTYLC",
+                "V-REGION": "GQQVQQSPASLVLQEGENAELQCNFSSTATRLQWFYQHPGGRLVSLFYNPSGTKHTGRLTSTTVTNERRGSLHISSSQTTDSGTYLCAME"
             }
         },
         "TRAV13-3": {
@@ -1097,7 +1214,7 @@
                 "FR2-IMGT": "LQWFYQSPGGRLVSLLY",
                 "CDR2-IMGT": "NPSGT",
                 "FR3-IMGT": "KQSGRLISTTVIKERRSSLHISSSQITDSGTYLC",
-                "V-REGION": "GQQVEQSPASLVLQEGEKAELQCNFSSTATELQWFYQSPGGRLVSLLYNPSGTKQSGRLISTTVIKERRSSLHISSSQITDSGTYLCAMD"
+                "V-REGION": "GQQVEQSPASLVLQEGEKAELQCNFSSTATELQWFYQSPGGRLVSLLYNPSGTKQSGRLISTTVIKERRSSLHISSSQITDSGTYLCAME"
             }
         },
         "TRAV13-5": {
@@ -1256,6 +1373,15 @@
                 "CDR2-IMGT": "SPSWAE",
                 "FR3-IMGT": "QRGGRLTSSAASNESRSSLHISSSQITDSGTYLC",
                 "V-REGION": "GQQVQQSPPASLVLQEGENAELQCTYSTTLNSMQWFYQRPGGRLVSLLYSPSWAEQRGGRLTSSAASNESRSSLHISSSQITDSGTYLCAME"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "GQQVQQSPASLVLQEGENAELQCTYS",
+                "CDR1-IMGT": "TTLNS",
+                "FR2-IMGT": "MQWFYQRPGGRLVSLLY",
+                "CDR2-IMGT": "SPSWAE",
+                "FR3-IMGT": "QRGGRLTSSAASNESRSSLHISSSHITDSGTYLC",
+                "V-REGION": "GQQVQQSPASLVLQEGENAELQCTYSTTLNSMQWFYQRPGGRLVSLLYSPSWAEQRGGRLTSSAASNESRSSLHISSSHITDSGTYLCAME"
             }
         },
         "TRAV13N-4": {
@@ -1267,6 +1393,15 @@
                 "CDR2-IMGT": "NPSGT",
                 "FR3-IMGT": "KQSGRLTSTTVIKERRSSLHISSSQITDSGTYLC",
                 "V-REGION": "EQQVQQSPASLVLQEAENAELQCSFSIFTNQVQWFYQRPGGRLVSLLYNPSGTKQSGRLTSTTVIKERRSSLHISSSQITDSGTYLCAME"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "GQQVEQSPASLVLQEGEKAELQCNFS",
+                "CDR1-IMGT": "STATE",
+                "FR2-IMGT": "LQWFYQSPGGRLVSLLY",
+                "CDR2-IMGT": "NPSGT",
+                "FR3-IMGT": "KQSGRLISTTVIKERRSSLHISSSQITDSGTYLC",
+                "V-REGION": "GQQVEQSPASLVLQEGEKAELQCNFSSTATELQWFYQSPGGRLVSLLYNPSGTKQSGRLISTTVIKERRSSLHISSSQITDSGTYLCAME"
             }
         },
         "TRAV14-1": {
@@ -1296,6 +1431,15 @@
                 "CDR2-IMGT": "ISSVSDK",
                 "FR3-IMGT": "KEDGRFTIFFNKREKKLSLHITDSQPGDSATYFC",
                 "V-REGION": "QQVRQSPQSLTVWEGETAILNCSYEDSTFNYFPWYQHFPGEGPALLISISSVSDKKEDGRFTIFFNKREKKLSLHITDSQPGDSATYFCAAS"
+            },
+            "04": {
+                "functionality": "F",
+                "FR1-IMGT": "QQQVRQSPQSLTVWEGETAILNCSYE",
+                "CDR1-IMGT": "DSTFNY",
+                "FR2-IMGT": "FPWYQQFPGEGPALLIS",
+                "CDR2-IMGT": "ISSVSDK",
+                "FR3-IMGT": "KEDGRFTIFFNKREKKLSLHITDSQPGDSATYFC",
+                "V-REGION": "QQQVRQSPQSLTVWEGETAILNCSYEDSTFNYFPWYQQFPGEGPALLISISSVSDKKEDGRFTIFFNKREKKLSLHITDSQPGDSATYFCAAS"
             }
         },
         "TRAV14-2": {
@@ -1325,6 +1469,15 @@
                 "CDR2-IMGT": "IRPVSNK",
                 "FR3-IMGT": "KEDGRFTIFFNKREKKLSLHITDSQPGDSATYFC",
                 "V-REGION": "QQQVRQSPQSLTVWEGETAILNCSYEDSTFDYFPWYRLFPGESPALLIAIRPVSNKKEDGRFTIFFNKREKKLSLHITDSQPGDSATYFCAAS"
+            },
+            "04": {
+                "functionality": "F",
+                "FR1-IMGT": "QQQVRQSPQSLTVWEGETTILNCSYE",
+                "CDR1-IMGT": "DSTFDY",
+                "FR2-IMGT": "FPWYRQFPGKSPALLIA",
+                "CDR2-IMGT": "ISLVSNK",
+                "FR3-IMGT": "KEDGRFTIFFNKREKKLSLHITDSQPGDSATYFC",
+                "V-REGION": "QQQVRQSPQSLTVWEGETTILNCSYEDSTFDYFPWYRQFPGKSPALLIAISLVSNKKEDGRFTIFFNKREKKLSLHITDSQPGDSATYFCAAS"
             }
         },
         "TRAV14-3": {
@@ -1372,6 +1525,15 @@
                 "CDR2-IMGT": "ILSVSNK",
                 "FR3-IMGT": "KEDGRFTIFFNKREKKLSLHIADSQPGDSATYFC",
                 "V-REGION": "QQQVRQSPQSLTVWEGETAILNCSYENSAFDYFPWYQQFPGEGPALLISILSVSNKKEDGRFTIFFNKREKKLSLHIADSQPGDSATYFCAAS"
+            },
+            "06": {
+                "functionality": "F",
+                "FR1-IMGT": "QQQVRQSPQSLTVWEGETAILNCSYE",
+                "CDR1-IMGT": "NSAFDY",
+                "FR2-IMGT": "FLWYQQFPGEGPALLIA",
+                "CDR2-IMGT": "IRSVSDK",
+                "FR3-IMGT": "KEDGRFTIFFNKREQKLSLHITDSQPGDSATYFC",
+                "V-REGION": "QQQVRQSPQSLTVWEGETAILNCSYENSAFDYFLWYQQFPGEGPALLIAIRSVSDKKEDGRFTIFFNKREQKLSLHITDSQPGDSATYFCAAS"
             }
         },
         "TRAV14D-1": {
@@ -1392,6 +1554,15 @@
                 "CDR2-IMGT": "ILSVSDK",
                 "FR3-IMGT": "KEDGRFTIFFNKREKKLSLHIIDSQPGDSATYFC",
                 "V-REGION": "QQQVRQSPQSLTVWEGGTTVLTCSYEDSTFNYFPCYQQFPGEGPALLISILSVSDKKEDGRFTIFFNKREKKLSLHIIDSQPGDSATYFCAAS"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "QQQVRQSPQSLTVWEGGTTVLTCSYE",
+                "CDR1-IMGT": "DSTFNY",
+                "FR2-IMGT": "FPWYQQFPGEGPALLIS",
+                "CDR2-IMGT": "ILSVSDK",
+                "FR3-IMGT": "KEDGRFTIFFNKREKKLSLHIIDSQPGDSATYFC",
+                "V-REGION": "QQQVRQSPQSLTVWEGGTTVLTCSYEDSTFNYFPWYQQFPGEGPALLISILSVSDKKEDGRFTIFFNKREKKLSLHIIDSQPGDSATYFCAAS"
             }
         },
         "TRAV14D-2": {
@@ -1526,6 +1697,15 @@
                 "CDR2-IMGT": "IRSVSDK",
                 "FR3-IMGT": "KEDGRFTIFFNKREKNLSLHIKDSQPGDSATYFC",
                 "V-REGION": "QQQVRQSSQSLTVWEGETAILNCSYENSAFDYFPWYQQFPGEGPALLIAIRSVSDKKEDGRFTIFFNKREKNLSLHIKDSQPGDSATYFCAAS"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "QQQVRQSPQSLTVWEGETAILNCSYE",
+                "CDR1-IMGT": "NSAFDY",
+                "FR2-IMGT": "FLWYQQFPGEGPALLIF",
+                "CDR2-IMGT": "IRSVSDK",
+                "FR3-IMGT": "KEDGRFTIFFNKREQKLSLHITDSQPGDSATYFC",
+                "V-REGION": "QQQVRQSPQSLTVWEGETAILNCSYENSAFDYFLWYQQFPGEGPALLIFIRSVSDKKEDGRFTIFFNKREQKLSLHITDSQPGDSATYFCAAS"
             }
         },
         "TRAV15-1/DV6-1": {
@@ -1546,6 +1726,15 @@
                 "CDR2-IMGT": "QMPSTIAI",
                 "FR3-IMGT": "ERSGRYSVVFQKSRKSISLVISTLQPDDSGKYFC",
                 "V-REGION": "AQKVIQVWSTTSRQEGEKLTLDCSYKTSQVLYHLFWYKHLLSGEMVLLIRQMPSTIAIERSGRYSVVFQKSRKSISLVISTLQPDDSGKYFCALWEL"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "AEKVIQVWSTASRQEGEELTLDCSYE",
+                "CDR1-IMGT": "TSQVLYH",
+                "FR2-IMGT": "LFWYKHLLSGEMVFLIR",
+                "CDR2-IMGT": "QTSSSTAK",
+                "FR3-IMGT": "ERSSRYSVVFQKSLKSISLVISALQPDDSGKYFC",
+                "V-REGION": "AEKVIQVWSTASRQEGEELTLDCSYETSQVLYHLFWYKHLLSGEMVFLIRQTSSSTAKERSSRYSVVFQKSLKSISLVISALQPDDSGKYFCALWEL"
             }
         },
         "TRAV15-2/DV6-2": {
@@ -1566,6 +1755,15 @@
                 "CDR2-IMGT": "QPSFDTQN",
                 "FR3-IMGT": "QRSGHYSVVFQKSFKSISLVISASQPEDSGTYFC",
                 "V-REGION": "AQRVTQVQSTGSSQWGEVTLDCSYETSEYSYLILWYRQLFSGEMVFLIYQPSFDTQNQRSGHYSVVFQKSFKSISLVISASQPEDSGTYFCALSEL"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "AQRVTQVQSTGSSQWGEEVTLDCSYE",
+                "CDR1-IMGT": "TSEYSYL",
+                "FR2-IMGT": "ILWYRQLFSGEMVFLIY",
+                "CDR2-IMGT": "QPSFDTQN",
+                "FR3-IMGT": "QRSGRYSVVFQKSFKSISLVISASQPEDSGTYFC",
+                "V-REGION": "AQRVTQVQSTGSSQWGEEVTLDCSYETSEYSYLILWYRQLFSGEMVFLIYQPSFDTQNQRSGRYSVVFQKSFKSISLVISASQPEDSGTYFCALSKL"
             }
         },
         "TRAV15-3": {
@@ -1580,6 +1778,10 @@
             "02": {
                 "functionality": "P",
                 "V-REGION": "GQKLTQVQPAQAGRRGKKFALGKAELRKSSQV*SF*LHGWKIQ*IISVLSGI"
+            },
+            "03": {
+                "functionality": "P",
+                "V-REGION": "GQKLTQVQPAQAGRRGKKLPWAVHMRQSRT*NIFTGIIILASRLENSMNYFCAFWGP"
             }
         },
         "TRAV15D-1/DV6D-1": {
@@ -1738,6 +1940,10 @@
                 "FR2-IMGT": "VHRYNH",
                 "FR3-IMGT": "FSFTTGKFNELFL",
                 "V-REGION": "GQKLTQVQPAQAGRRGKKLPWAVHMRQSRT*NMFTGIIILASRLENSMNYFCAFWD"
+            },
+            "02": {
+                "functionality": "P",
+                "V-REGION": "GQKLTQVQPAQAGRRGKKLPWAVHMRQSRT*NIFTGIIILASRLENSMNYFCAFW"
             }
         },
         "TRAV16": {
@@ -1773,9 +1979,9 @@
                 "FR1-IMGT": "AQKVTQTQTSISVMEKTTVTMDCVYE",
                 "CDR1-IMGT": "TRESSYY",
                 "FR2-IMGT": "LFWYKQTASGKIVFLIR",
-                "CDR2-IMGT": "QDSY",
-                "FR3-IMGT": "KKENATVGHYSLNFQKPKSSIGLIITTTQIEDSAVYFC",
-                "V-REGION": "AQKVTQTQTSISVMEKTTVTMDCVYETRESSYYLFWYKQTASGKIVFLIRQDSYKKENATVGHYSLNFQKPKSSIGLIITTTQIEDSAVYFCAM"
+                "CDR2-IMGT": "QDSYKKEN",
+                "FR3-IMGT": "ATVGHYSLNFQKPKSSIGLIITTTQIEDSAVYFC",
+                "V-REGION": "AQKVTQTQTSISVMEKTTVTMDCVYETRESSYYLFWYKQTASGKIVFLIRQDSYKKENATVGHYSLNFQKPKSSIGLIITTTQIEDSAVYFCAMRE"
             },
             "05": {
                 "functionality": "F",
@@ -1834,6 +2040,15 @@
                 "CDR2-IMGT": "QDSYKKEN",
                 "FR3-IMGT": "ATVGHYSLNFQKPKSSIGLIITATQIEDSAVYFC",
                 "V-REGION": "AQKVTQTQTSISVVEKTTVTMDCVYETRDSSYFLFWYKQTASGEIVFLIRQDSYKKENATVGHYSLNFQKPKSSIGLIITATQIEDSAVYFCAMRE"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "AQKVTQTQTSISVMEKTTVTMDCVYE",
+                "CDR1-IMGT": "TQDSSYF",
+                "FR2-IMGT": "LFWYKQTASGKIVFLIR",
+                "CDR2-IMGT": "QDSYKKEN",
+                "FR3-IMGT": "ATVGHYSLNFQKPKSSIGLIITATQIEDSAVYFC",
+                "V-REGION": "AQKVTQTQTSISVMEKTTVTMDCVYETQDSSYFLFWYKQTASGKIVFLIRQDSYKKENATVGHYSLNFQKPKSSIGLIITATQIEDSAVYFCAMRE"
             }
         },
         "TRAV17": {
@@ -1907,6 +2122,15 @@
         },
         "TRAV2": {
             "01": {
+                "functionality": "F",
+                "FR1-IMGT": "LAKTTQPPSMEAYEGQEVNVSCSHT",
+                "CDR1-IMGT": "NIATSEY",
+                "FR2-IMGT": "IYWYRQVPHQGPQFIIQ",
+                "CDR2-IMGT": "GYKDY",
+                "FR3-IMGT": "VVNEVASLFISADRKLSTLSLPWVSLRDAAVYYC",
+                "V-REGION": "LAKTTQPPSMEAYEGQEVNVSCSHTNIATSEYIYWYRQVPHQGPQFIIQGYKDYVVNEVASLFISADRKLSTLSLPWVSLRDAAVYYCIVTD"
+            },
+            "02": {
                 "functionality": "F",
                 "FR1-IMGT": "LAKTTQPPSMEAYEGQEVNVSCSHT",
                 "CDR1-IMGT": "NIATSEY",
@@ -2032,6 +2256,15 @@
                 "CDR2-IMGT": "VLSNVDR",
                 "FR3-IMGT": "KEEQGLTVLLNKKDKRLSLNLTAAHPGDSAVYFC",
                 "V-REGION": "GEQVEQRPPHLSVREGDSAIIICTYTDSATAYFSWYKQEAGAGLQLLMSVLSNVDRKEEQGLTVLLNKKDKRLSLNLTAAHPGDSAVYFCAVS"
+            },
+            "04": {
+                "functionality": "F",
+                "FR1-IMGT": "GEQVEQRPPHLSVREGDSAVIICTYT",
+                "CDR1-IMGT": "DSATAY",
+                "FR2-IMGT": "FSWYKQEAGAGLQLLMS",
+                "CDR2-IMGT": "VLSNVDR",
+                "FR3-IMGT": "KEEQGLTVLLNKKDKRLSLNLTAAHPGDSAVYFC",
+                "V-REGION": "GEQVEQRPPHLSVREGDSAVIICTYTDSATAYFSWYKQEAGAGLQLLMSVLSNVDRKEEQGLTVLLNKKDKRLSLNLTAAHPGDSAVYFCAVS"
             }
         },
         "TRAV3-2": {
@@ -2047,6 +2280,10 @@
             "02": {
                 "functionality": "P",
                 "V-REGION": "GKQV*HRPPHFSVQEGDSAIIICIYHSYFSYKQ*PRAYWRFLMEVLVF*NGYGKEEKVFTVLLNMKDKSLYLNITAAHPGHSAMYFCAAS"
+            },
+            "03": {
+                "functionality": "P",
+                "V-REGION": "GEQVEHCPPHFSVQEGDSAIIICIYHPYFSRDKQ*PRAGLQFLKEVLVF*NGYGKEEKVLTVLLNMKDKSLYLNITAAHPGHSAMYFCAAS"
             }
         },
         "TRAV3-3": {
@@ -2078,6 +2315,15 @@
                 "CDR2-IMGT": "VFSNVDR",
                 "FR3-IMGT": "KEEQGLTVLLNKKDKRLSLNLTAAHPGDSAVYFC",
                 "V-REGION": "GEQVEQRPPHLSVREGDSAFIICTYTDSATAYFYWYKQEPGAGLQLLMSVFSNVDRKEEQGLTVLLNKKDKRLSLNLTAAHPGDSAVYFCAVS"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "GEQVEQRPPHLSVREGDSAIIICTYT",
+                "CDR1-IMGT": "DSATVY",
+                "FR2-IMGT": "FYWYKQEAGAGLQLLMS",
+                "CDR2-IMGT": "VLSNVDR",
+                "FR3-IMGT": "KEEQGLTVLLNKKDKQLSLNLTAAHPGDSAVYFC",
+                "V-REGION": "GEQVEQRPPHLSVREGDSAIIICTYTDSATVYFYWYKQEAGAGLQLLMSVLSNVDRKEEQGLTVLLNKKDKQLSLNLTAAHPGDSAVYFCAVS"
             }
         },
         "TRAV3D-2": {
@@ -2150,6 +2396,10 @@
                 "CDR2-IMGT": "MVPGT",
                 "FR3-IMGT": "KEKEAKVNIQF*GALQHPAHQGCPAGGLRHLPL",
                 "V-REGION": "GMQVE*NPPALSLHEGVQLWSEMQFFYHHDSCAVVPTES*RQPH*SVVHGSRNKGERG*SQHSILRSATAPCTSGMPSWRTQALTSVQGR"
+            },
+            "03": {
+                "functionality": "P",
+                "V-REGION": "GMQVE*NPPALSLHEGVQLWSEMQFFYHHDSCAVVPTES*RQPH*SVVHGSRNKGERG*SQHSILRSATAPCTSGMPSWRTQALTSVQGR"
             }
         },
         "TRAV4-2": {
@@ -2199,6 +2449,15 @@
                 "CDR2-IMGT": "LVPGT",
                 "FR3-IMGT": "KENGRLKSAFDSKESYSTLHIRDAQLEDSGTYFC",
                 "V-REGION": "GDKVKQSPSALSLQEGTNSALRCNFSIAATTVQWFLQNPRGSLINLFYLVPGTKENGRLKSAFDSKESYSTLHIRDAQLEDSGTYFCAAE"
+            },
+            "04": {
+                "functionality": "F",
+                "FR1-IMGT": "GDKVKQSPSALSLQEGTNSALRCNFS",
+                "CDR1-IMGT": "FAATT",
+                "FR2-IMGT": "VQWFLQNPRGSLMNHFY",
+                "CDR2-IMGT": "LVPGT",
+                "FR3-IMGT": "KENGRLKSTFNSKESYSTLHIRDAQLEDSGTYFC",
+                "V-REGION": "GDKVKQSPSALSLQEGTNSALRCNFSFAATTVQWFLQNPRGSLMNHFYLVPGTKENGRLKSTFNSKESYSTLHIRDAQLEDSGTYFCAAE"
             }
         },
         "TRAV4-4/DV10": {
@@ -2219,6 +2478,15 @@
                 "CDR2-IMGT": "LASGT",
                 "FR3-IMGT": "KENGRLKSTFNSKESYSTLHIRDAQLEDSGTYFC",
                 "V-REGION": "GDQVEQSPSALSLHEGTGSALRCNFTTTMRAVQWFQQNSRGSLINLFYLASGTKENGRLKSTFNSKESYSTLHIRDAQLEDSGTYFCAAE"
+            },
+            "03": {
+                "functionality": "ORF",
+                "FR1-IMGT": "GDQVEQSPSALSLHEGTGSALRCNFT",
+                "CDR1-IMGT": "TTMRS",
+                "FR2-IMGT": "VQWFRQNSRGSLISLFY",
+                "CDR2-IMGT": "LASGT",
+                "FR3-IMGT": "KENGRLKSAFDSKERYSTLHIRDAQLEDSGTYFC",
+                "V-REGION": "GDQVEQSPSALSLHEGTGSALRCNFTTTMRSVQWFRQNSRGSLISLFYLASGTKENGRLKSAFDSKERYSTLHIRDAQLEDSGTYFCAA"
             }
         },
         "TRAV4D-2": {
@@ -2232,6 +2500,15 @@
                 "V-REGION": "GMPVEQNPPALSLYEGAESGLRCNFSTTMKGVQWFQQNHRGRFITLFYLAQGTKENGRLKSTFNS*ERYSTLHIRDAQLEDSGTYFCAAE"
             },
             "02": {
+                "functionality": "P",
+                "FR1-IMGT": "GMPVEQNPPALSLYEGAESGLRCNFS",
+                "CDR1-IMGT": "TTMKG",
+                "FR2-IMGT": "VQWFQQNHRGRFITLFY",
+                "CDR2-IMGT": "LAQGT",
+                "FR3-IMGT": "KENGRLKSTFNS*ERYSTLHIRDAQLEDSGTYFC",
+                "V-REGION": "GMPVEQNPPALSLYEGAESGLRCNFSTTMKGVQWFQQNHRGRFITLFYLAQGTKENGRLKSTFNS*ERYSTLHIRDAQLEDSGTYFCAAE"
+            },
+            "03": {
                 "functionality": "P",
                 "FR1-IMGT": "GMPVEQNPPALSLYEGAESGLRCNFS",
                 "CDR1-IMGT": "TTMKG",
@@ -2364,6 +2641,15 @@
                 "CDR2-IMGT": "LASGT",
                 "FR3-IMGT": "KENGRLKSAFDSKERYSTLHIRDAQLEDSGTYFC",
                 "V-REGION": "GDQVEQSPSALSLHEGTGSALRCNFTTTMRAVQWFRKNSRGSLINLFYLASGTKENGRLKSAFDSKERYSTLHIRDAQLEDSGTYFCAAE"
+            },
+            "02": {
+                "functionality": "ORF",
+                "FR1-IMGT": "GDQVEQSPSALSLHEGTGSALRCNFT",
+                "CDR1-IMGT": "TTMRS",
+                "FR2-IMGT": "VQWFRQNSRGSLISLFY",
+                "CDR2-IMGT": "LASGT",
+                "FR3-IMGT": "KENGRLKSAFDSKERYSTLHIRDAQLEDSGTYFC",
+                "V-REGION": "GDQVEQSPSALSLHEGTGSALRCNFTTTMRSVQWFRQNSRGSLISLFYLASGTKENGRLKSAFDSKERYSTLHIRDAQLEDSGTYFCAA"
             }
         },
         "TRAV5-1": {
@@ -2384,6 +2670,15 @@
                 "CDR2-IMGT": "IRSNMER",
                 "FR3-IMGT": "KQTQRLTLLFDKKTKHLSLHITATQPGDSAIYFC",
                 "V-REGION": "GEQVEQLPSSLIVQEGASVLINCSYTDSASVYFPWYKQEPGKRLQFIIDIRSNMERKQTQRLTLLFDKKTKHLSLHITATQPGDSAIYFCSAS"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "GEQVEQLTSSLIVQEGASVLINCSYT",
+                "CDR1-IMGT": "DSASVY",
+                "FR2-IMGT": "FPWYKQEPGKRLQFIID",
+                "CDR2-IMGT": "IRSNMER",
+                "FR3-IMGT": "KQTQRLTLLFDKKTKHLSLHITATQPGDSAIYFC",
+                "V-REGION": "GEQVEQLTSSLIVQEGASVLINCSYTDSASVYFPWYKQEPGKRLQFIIDIRSNMERKQTQRLTLLFDKKTKHLSLHITATQPGDSAIYFCSAS"
             }
         },
         "TRAV5-2": {
@@ -2415,6 +2710,10 @@
                 "CDR2-IMGT": "ICSAMER",
                 "FR3-IMGT": "KETLRILLDKKAKPFSLHIINSLLTKLCTS",
                 "V-REGION": "GQHV*ELSFILRGQKGPVPSSTALM*TVPLSASLAISKNLESILSSPLAFVQLWKEKRP*EFYWTRKPNPSPYTS*TAC*LSYALLCHK"
+            },
+            "02": {
+                "functionality": "P",
+                "V-REGION": "GQHV*ELSFILRGQKGPVPSSTALM*TVPLSASLAISKNLKSILSSPLAFVQIWKEKRP*GFYWTRKPNPSPYTS*TAC*LSYALLCHK"
             }
         },
         "TRAV5-4": {
@@ -2435,6 +2734,15 @@
                 "CDR2-IMGT": "IRSNMER",
                 "FR3-IMGT": "KQIQELIVLLDKKAKRFSLHITDTQPGDSAMYFC",
                 "V-REGION": "GEQVEQLPSILRVQEGSSASINCSYEDSASNYFPWYKQEPGENPKLIIDIRSNMERKQIQELIVLLDKKAKRFSLHITDTQPGDSAMYFCAAS"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "GEQVEQLPSILRVQEGSSASINCSYE",
+                "CDR1-IMGT": "DSASNY",
+                "FR2-IMGT": "FPWYKQEPGENPKLIID",
+                "CDR2-IMGT": "IRSNMER",
+                "FR3-IMGT": "KQTQGLIVLLDKKAKRFSLHITDTQPGDSAMYFC",
+                "V-REGION": "GEQVEQLPSILRVQEGSSASINCSYEDSASNYFPWYKQEPGENPKLIIDIRSNMERKQTQGLIVLLDKKAKRFSLHITDTQPGDSAMYFCAAS"
             }
         },
         "TRAV5D-2": {
@@ -2545,6 +2853,15 @@
                 "CDR2-IMGT": "IRSNMER",
                 "FR3-IMGT": "KQTQGLIVLLDKKAKRFSLHITDTQPGDSAMYFC",
                 "V-REGION": "GEQVEQLPSILRVQEGSSASINCTYENSASNYFPWYKQEPGENPKLIIDIRSNMERKQTQGLIVLLDKKAKRFSLHITDTQPGDSAMYFCAAS"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "GEQVEQLPSILRVQEGSSASINCSYE",
+                "CDR1-IMGT": "DSASNY",
+                "FR2-IMGT": "FPWYKQEPGENPKLIID",
+                "CDR2-IMGT": "IRSNMER",
+                "FR3-IMGT": "KQTQGLIVLLDKKAKRFSLHITDTQPGDSAMYFC",
+                "V-REGION": "GEQVEQLPSILRVQEGSSASINCSYEDSASNYFPWYKQEPGENPKLIIDIRSNMERKQTQGLIVLLDKKAKRFSLHITDTQPGDSAMYFCAAS"
             }
         },
         "TRAV6-1": {
@@ -2800,6 +3117,15 @@
                 "CDR2-IMGT": "ASRDKEK",
                 "FR3-IMGT": "GSSRGFEATYNKETTSFHLQKASVQESDSAGYYC",
                 "V-REGION": "GRPGEGPQFLFRASRDKEKGSSRGFEATYNKETTSFHLQKASVQESDSAGYYCALG"
+            },
+            "09": {
+                "functionality": "F",
+                "FR1-IMGT": "GDSVTQTEGQVALSEEDFLTIHCNYS",
+                "CDR1-IMGT": "ASGYPA",
+                "FR2-IMGT": "LFWYVQYPGEGPQFLFR",
+                "CDR2-IMGT": "ASRDKEK",
+                "FR3-IMGT": "GSSRGFEATYNKEATSFHLQKASVQESDSAVYYC",
+                "V-REGION": "GDSVTQTEGQVALSEEDFLTIHCNYSASGYPALFWYVQYPGEGPQFLFRASRDKEKGSSRGFEATYNKEATSFHLQKASVQESDSAVYYCALS"
             }
         },
         "TRAV6D-3": {
@@ -2978,6 +3304,15 @@
                 "CDR2-IMGT": "ASRDKEK",
                 "FR3-IMGT": "GSSRGFEATYDKGTTSFHLRKASVQESDSAVYYC",
                 "V-REGION": "GDSVTQTEGQVALSEEDFLTIHCNYSASGYPALFWYVQYPGEGPQFLFRASRDKEKGSSRGFEATYDKGTTSFHLRKASVQESDSAVYYCALG"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "GDSVTQTEGQVALSEEDFLTIHCNYS",
+                "CDR1-IMGT": "ASGYPA",
+                "FR2-IMGT": "LFWYVQYPGEGPQFLFR",
+                "CDR2-IMGT": "ASRDKEK",
+                "FR3-IMGT": "GSSRGFEATYNKEATSFHLQKASVQESDSAVYYC",
+                "V-REGION": "GDSVTQTEGQVALSEEDFLTIHCNYSASGYPALFWYVQYPGEGPQFLFRASRDKEKGSSRGFEATYNKEATSFHLQKASVQESDSAVYYCALS"
             }
         },
         "TRAV7-1": {
@@ -3121,6 +3456,15 @@
                 "CDR2-IMGT": "IFSNGN",
                 "FR3-IMGT": "KKEGRLTVYLNRASLHVSLHIKDSQPSDSAVYLC",
                 "V-REGION": "QEKVQQSPESLIVPEGAMVSLNCSFSDSASQSIWWYQQHPGKGPKALISIFSNGNKKEGRLTVYLNRASLHVSLHIKDSQPSDSAVYLCAVS"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "QEKVQQSPESLIVPEGAMASLNCTFS",
+                "CDR1-IMGT": "NSASQF",
+                "FR2-IMGT": "IWWYQQHPGKGPKALIS",
+                "CDR2-IMGT": "IFSDGN",
+                "FR3-IMGT": "KKEGRLTVYLNRASLHVSLHIKDSQPSDSAVYLC",
+                "V-REGION": "QEKVQQSPESLIVPEGAMASLNCTFSNSASQFIWWYQQHPGKGPKALISIFSDGNKKEGRLTVYLNRASLHVSLHIKDSQPSDSAVYLCAVS"
             }
         },
         "TRAV7D-2": {
@@ -3255,6 +3599,15 @@
                 "CDR2-IMGT": "IFSDGD",
                 "FR3-IMGT": "KKEGRFTAHLNKASLHVSLHIRDSQPSDSALYFC",
                 "V-REGION": "QQKVQQSPESLSVPEGGMASLNCTSSDRNFQYFWWYRQHSGEGPKALMSIFSDGDKKEGRFTAHLNKASLHVSLHIRDSQPSDSALYFCAVSE"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "QQKVQQSPESLSVPEGGMASLNCTSS",
+                "CDR1-IMGT": "DRNFQY",
+                "FR2-IMGT": "FWWYRQHSGEGPKALMS",
+                "CDR2-IMGT": "IFSDGD",
+                "FR3-IMGT": "KKEGRFTAHLNKASLHVSLHIRDSQPSDSALYFC",
+                "V-REGION": "QQKVQQSPESLSVPEGGMASLNCTSSDRNFQYFWWYRQHSGEGPKALMSIFSDGDKKEGRFTAHLNKASLHVSLHIRDSQPSDSALYFCAVSE"
             }
         },
         "TRAV7N-5": {
@@ -3277,6 +3630,15 @@
                 "CDR2-IMGT": "IFSNGN",
                 "FR3-IMGT": "KKEGRLTVYLNRASLHVSLHIRDSQPSDSAVYLC",
                 "V-REGION": "QEKVQQSPESLIVPEGAMSSLNCTFSNSASQSIWWYQQHPGKGPEALISIFSNGNKKEGRLTVYLNRASLHVSLHIRDSQPSDSAVYLCAVS"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "QEKVQQSPESLIVPEGAMASLNCTFS",
+                "CDR1-IMGT": "NSASQF",
+                "FR2-IMGT": "IWWYQQHPGKGPKALIS",
+                "CDR2-IMGT": "IFSDGN",
+                "FR3-IMGT": "KKEGRLTVYLNRASLHVSLHIKDSQPSDSAVYLC",
+                "V-REGION": "QEKVQQSPESLIVPEGAMASLNCTFSNSASQFIWWYQQHPGKGPKALISIFSDGNKKEGRLTVYLNRASLHVSLHIKDSQPSDSAVYLCAVS"
             }
         },
         "TRAV8-1": {
@@ -3323,6 +3685,15 @@
                 "CDR2-IMGT": "IRSNERE",
                 "FR3-IMGT": "KRSGRLRATLDTSSQSSSLSITAAQCEDTAVYFC",
                 "V-REGION": "SQWGEENLQALSIQEGEDVTMNCSYKTYTTVVQWYRQKSGEGPTLVILIRSNEREKRSGRLRATLDTSSQSSSLSITAAQCEDTAVYFCATD"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "SQWGEENLQALSIQEGEDVTVNCSYK",
+                "CDR1-IMGT": "TYTAA",
+                "FR2-IMGT": "VHWYRQDSGRGPALIIL",
+                "CDR2-IMGT": "IRSNERE",
+                "FR3-IMGT": "KRSGGLRATLDTSSQSSSLSITAAQCEDTAVYFC",
+                "V-REGION": "SQWGEENLQALSIQEGEDVTVNCSYKTYTAAVHWYRQDSGRGPALIILIRSNEREKRSGGLRATLDTSSQSSSLSITAAQCEDTAVYFCATD"
             }
         },
         "TRAV8D-1": {
@@ -3383,6 +3754,15 @@
                 "CDR2-IMGT": "IRSNERE",
                 "FR3-IMGT": "KRSGRLRATLDTSSQSSSLSITGTLATDTAVYFC",
                 "V-REGION": "SQWGEENLQALSIQEGEDVTMNCSYKTYTTVVQWYRQKSGKGPAQLILIRSNEREKRSGRLRATLDTSSQSSSLSITGTLATDTAVYFCATD"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "SQWGEENLQALSIQEGEDVTVNCSYK",
+                "CDR1-IMGT": "TYTAA",
+                "FR2-IMGT": "VHWYRQDSGRGPALIIL",
+                "CDR2-IMGT": "IRSNERE",
+                "FR3-IMGT": "KRSGGLRATLDTSSQRSSLSITAAQCEDTAVYFC",
+                "V-REGION": "SQWGEENLQALSIQEGEDVTVNCSYKTYTAAVHWYRQDSGRGPALIILIRSNEREKRSGGLRATLDTSSQRSSLSITAAQCEDTAVYFCATD"
             }
         },
         "TRAV9-1": {
@@ -3423,6 +3803,15 @@
                 "CDR2-IMGT": "YYSGDPVV",
                 "FR3-IMGT": "QGVNGFEAEFSKSNSSFHLRKASVHWSDSAVYFC",
                 "V-REGION": "AQSVTQPDARVTVSEGASLQLRCKYSYSGTPYLFWYVQYPRQGLQLLLKYYSGDPVVQGVNGFEAEFSKSNSSFHLRKASVHWSDSAVYFCVLS"
+            },
+            "03": {
+                "functionality": "F",
+                "FR1-IMGT": "AQSVTQPDARVTVSEGASLQLRCKYS",
+                "CDR1-IMGT": "YSATPY",
+                "FR2-IMGT": "LFWYVQYPRQGLQLLLK",
+                "CDR2-IMGT": "YYSGDPVV",
+                "FR3-IMGT": "QGVNGFEAEFSKSNSSFHLRKASVHWSDSAVYFC",
+                "V-REGION": "AQSVTQPDARVTVSEGASLQLRCKYSYSATPYLFWYVQYPRQGLQLLLKYYSGDPVVQGVNGFEAEFSKSNSSFHLRKASVHWSDSAVYFCAAS"
             }
         },
         "TRAV9-3": {
@@ -3452,6 +3841,15 @@
                 "CDR2-IMGT": "YYSGDPVV",
                 "FR3-IMGT": "QGVNGFEAEFSKSNSSFHLRKASVHWSDSAVYFC",
                 "V-REGION": "SVTQPDARVTVSEGASLQLRCKYSSSVTPYLFWYVQYPRQGLQLLLKYYSGDPVVQGVNGFEAEFSKSNSSFHLRKASVHWSDSAVYFCAVS"
+            },
+            "04": {
+                "functionality": "F",
+                "FR1-IMGT": "AQSVTQPDARVTVSEGVSLQLRCKYS",
+                "CDR1-IMGT": "YFGTPY",
+                "FR2-IMGT": "LFWYVQYPRQGLQLLLK",
+                "CDR2-IMGT": "YYPGDPVV",
+                "FR3-IMGT": "QGVNGFEAEFSKSNSSFHLRKASVHWSDSAVYFC",
+                "V-REGION": "AQSVTQPDARVTVSEGVSLQLRCKYSYFGTPYLFWYVQYPRQGLQLLLKYYPGDPVVQGVNGFEAEFSKSNSSFHLRKASVHWSDSAVYFCAVS"
             }
         },
         "TRAV9-4": {
@@ -3472,6 +3870,15 @@
                 "CDR2-IMGT": "YYSGDPVV",
                 "FR3-IMGT": "QGVNGFEAEFIKSNSSFHLRKASVHWSDSAVYFC",
                 "V-REGION": "AQSVTQPDARVTVSEGASLQLRCKYSYSGTPYLFWYVQYPRQGLQLLLKYYSGDPVVQGVNGFEAEFIKSNSSFHLRKASVHWSDSAVYFCAVS"
+            },
+            "03": {
+                "functionality": "P",
+                "FR1-IMGT": "AQSVTQPDARVTVSEGASLQLRCKYS",
+                "CDR1-IMGT": "YSGTPY",
+                "FR2-IMGT": "LFWYVQYPRQGLQLLLK",
+                "CDR2-IMGT": "YYSGDPVV",
+                "FR3-IMGT": "QGVNGFEAEFSKSDSSFHLRKASVHWSDSAVYFC",
+                "V-REGION": "AQSVTQPDARVTVSEGASLQLRCKYSYSGTPYLFWYVQYPRQGLQLLLKYYSGDPVVQGVNGFEAEFSKSDSSFHLRKASVHWSDSAVYFCAVS"
             }
         },
         "TRAV9D-1": {
@@ -3655,6 +4062,15 @@
                 "CDR2-IMGT": "YYSGDPVV",
                 "FR3-IMGT": "QGVNSFEAEFSKSNSSFHLQKASVHWSDSAVYFC",
                 "V-REGION": "AQSVTQPDARVTVSEGASLQLRCKYSYSATPYLFWYVQYPRQGLQLLLKYYSGDPVVQGVNSFEAEFSKSNSSFHLQKASVHWSDSAVYFCALS"
+            },
+            "02": {
+                "functionality": "F",
+                "FR1-IMGT": "TQTVSQSDAHVTVFEGDSVELRCNYS",
+                "CDR1-IMGT": "YGGSIY",
+                "FR2-IMGT": "LSWYIQHHGRGLQFLLK",
+                "CDR2-IMGT": "YYSGNPVV",
+                "FR3-IMGT": "QGVNGFKAEFSKSDSSFHLRKASVHWSDSAVYFC",
+                "V-REGION": "TQTVSQSDAHVTVFEGDSVELRCNYSYGGSIYLSWYIQHHGRGLQFLLKYYSGNPVVQGVNGFKAEFSKSDSSFHLRKASVHWSDSAVYFCAVS"
             }
         },
         "TRBC1": {
