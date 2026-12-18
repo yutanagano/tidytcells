@@ -153,10 +153,16 @@ def standardize(
         IGLJ3*01 VVFGGGTKLTVL
         IGLJ3*02 WVFGGGTKLTVL
 
+        Ambiguous nomenclatures may exist. Utility method 'get_nomenclature_ambiguities' can be used to retrieve
+        the IMGT genes the input would map to had it been interpreted in another nomenclature (e.g., Kawasaki).
+
+        >>> tt.ig.standardize("LV3-2").get_nomenclature_ambiguities()
+        {'IGLV7-43': ['Kawasaki: 3-2']}
+
 
     .. topic:: Decision Logic
 
-        To provide an easy way to gauge the scope and limitations of standardization, below is a simplified overview of the decision logic employed when attempting to standardize a TR symbol.
+        To provide an easy way to gauge the scope and limitations of standardization, below is a simplified overview of the decision logic employed when attempting to standardize an IG symbol.
         For more detail, please refer to the `source code <https://github.com/yutanagano/tidytcells>`_.
 
         .. code-block:: none

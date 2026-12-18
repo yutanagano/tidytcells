@@ -153,6 +153,12 @@ def standardize(
         TRAJ15*01 NQAGTALIFGKGTTLSVSS
         TRAJ15*02 NQAGTALIFGKGTHLSVSS
 
+        Ambiguous nomenclatures may exist. Utility method 'get_nomenclature_ambiguities' can be used to retrieve
+        the IMGT genes the input would map to had it been interpreted in another nomenclature (e.g., Arden, Wei).
+
+        >>> tt.tr.standardize("BV6-3").get_nomenclature_ambiguities()
+        {'TRBV7-6': ['Arden: 6S3'], 'TRBV7-8': ['Wei: 6S3']}
+
 
     .. topic:: Decision Logic
 
