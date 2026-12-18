@@ -1,5 +1,15 @@
-from tidytcells._resources import SUPPORTED_RECEPTOR_SPECIES_AND_THEIR_AA_SEQUENCES
+from tidytcells._resources import IG_SYMBOLS_BY_SP_DB, TR_SYMBOLS_BY_SP_DB
 from tidytcells._utils.alignment import get_compatible_symbols
+
+
+def _get_allele_tree(species: str, receptor_type: str, germline_database_source: str) -> dict:
+    registry = TR_SYMBOLS_BY_SP_DB if receptor_type == "TR" else IG_SYMBOLS_BY_SP_DB
+    return registry[species][germline_database_source]["symbols"]
+
+
+def _get_allele_data(allele_tree: dict, allele_symbol: str) -> dict:
+    gene_name, allele_designation = allele_symbol.split("*")
+    return allele_tree[gene_name][allele_designation]
 
 
 class ReceptorGene:
@@ -18,7 +28,7 @@ class ReceptorGene:
         allele_designation: str | None = None,
         subgroup_name: str | None = None,
         species: str | None = None,
-        germline_database: str | None = None,
+        germline_database: dict | None = None,
     ) -> None:
         self._original_input = original_input
         self._error = error
@@ -127,8 +137,11 @@ class ReceptorGene:
         return self._species
 
     @property
-    def germline_database(self) -> str | None:
-        """The germline database that was used to standardize this receptor gene (IMGT or OGRDB)"""
+    def germline_database(self) -> dict | None:
+        """
+        The germline database that was used to standardize this receptor gene.
+        The return value will contain a dictionary specifying the source (``"IMGT"`` / ``"OGRDB"``), resource and version number.
+        """
         return self._germline_database
 
     def get_all_alleles(self, enforce_functional: bool = True) -> list[str] | None:
@@ -146,12 +159,12 @@ class ReceptorGene:
             A list of allele names.
         """
         if self.is_standardized:
-            aa_dict = SUPPORTED_RECEPTOR_SPECIES_AND_THEIR_AA_SEQUENCES[self.species][
-                self.receptor_type
-            ][self.germline_database]
+            allele_tree = _get_allele_tree(
+                self.species, self.receptor_type, self.germline_database["source"]
+            )
 
             return get_compatible_symbols(
-                self.symbol, aa_dict, self.gene_type, self.locus, enforce_functional
+                self.symbol, allele_tree, self.gene_type, self.locus, enforce_functional
             )
 
     def get_aa_sequences(
@@ -186,20 +199,19 @@ class ReceptorGene:
         )
 
         if self.is_standardized:
-            aa_dict = SUPPORTED_RECEPTOR_SPECIES_AND_THEIR_AA_SEQUENCES[self.species][
-                self.receptor_type
-            ][self.germline_database]
+            allele_tree = _get_allele_tree(
+                self.species, self.receptor_type, self.germline_database["source"]
+            )
 
             alleles_of_interest = self.get_all_alleles(enforce_functional)
 
             if sequence_type == "ALL":
-                return {allele: aa_dict[allele] for allele in alleles_of_interest}
+                return {
+                    allele: _get_allele_data(allele_tree, allele)
+                    for allele in alleles_of_interest
+                }
             else:
                 return {
-                    allele: (
-                        aa_dict[allele][sequence_type]
-                        if sequence_type in aa_dict[allele]
-                        else None
-                    )
+                    allele: _get_allele_data(allele_tree, allele).get(sequence_type)
                     for allele in alleles_of_interest
                 }

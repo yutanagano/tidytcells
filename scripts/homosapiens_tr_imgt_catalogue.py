@@ -4,9 +4,6 @@ import script_utility
 def main() -> None:
     print("Fetching TR allele data from IMGT...")
     valid_allele_data = script_utility.get_tr_alleles_list("Homo+sapiens")
-    script_utility.save_as_json(
-        valid_allele_data, "homosapiens_tr_imgt_valid_genes.json"
-    )
 
     print("Fetching TR symbol synonyms from HGNC and legacy mAb names...")
     synonyms_data = {
@@ -17,7 +14,11 @@ def main() -> None:
 
     print("Fetching TR gene sequence data from IMGT...")
     sequence_data = script_utility.get_tr_aa_sequence_data("Homo+sapiens")
-    script_utility.save_as_json(sequence_data, "homosapiens_tr_imgt_aa_sequences.json")
+
+    combined = script_utility.combine_symbols(valid_allele_data, sequence_data)
+    json_output = {"provenance": script_utility.get_genedb_provenance(), "symbols": combined}
+
+    script_utility.save_as_json(json_output, "homosapiens_tr_imgt_symbols.json")
 
 
 if __name__ == "__main__":

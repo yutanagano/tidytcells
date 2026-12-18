@@ -92,17 +92,36 @@ def query(
     Examples
     --------
 
+        List all known *Mus musculus* haplotypes starting with H2-D.
+
+        >>> for haplotype in sorted(tt.mh.query(species="musmusculus", precision="gene", contains_pattern="H2-D")):
+        ...     print(haplotype)
+        H2-D
+        H2-Db
+        H2-Dd
+        H2-Dk
+        H2-Dq
+        H2-Dr
+        H2-Ds
+
         List all known HLA-TAP1 variants (TAP is only present in the IPD
         database, which is not the default).
 
         >>> tt.config.set_mh_database("IPD")
-        >>> tt.mh.query(species="homosapiens", contains_pattern="HLA-TAP1")
-        frozenset({'HLA-TAP1*01:01', 'HLA-TAP1*01:04', 'HLA-TAP1*02:01', 'HLA-TAP1*01:06', 'HLA-TAP1*04:01', 'HLA-TAP1*03:01', 'HLA-TAP1*01:03', 'HLA-TAP1*06:01', 'HLA-TAP1*01:05', 'HLA-TAP1*01:07', 'HLA-TAP1*01:02', 'HLA-TAP1*05:01'})
-
-        List all known *Mus musculus* haplotypes starting with H2-D.
-
-        >>> tt.mh.query(species="musmusculus", precision="gene", contains_pattern="H2-D")
-        frozenset({'H2-Dq', 'H2-Db', 'H2-Dr', 'H2-D', 'H2-Ds', 'H2-Dd', 'H2-Dk'})
+        >>> for allele in sorted(tt.mh.query(species="homosapiens", contains_pattern="HLA-TAP1")):
+        ...     print(allele)
+        HLA-TAP1*01:01
+        HLA-TAP1*01:02
+        HLA-TAP1*01:03
+        HLA-TAP1*01:04
+        HLA-TAP1*01:05
+        HLA-TAP1*01:06
+        HLA-TAP1*01:07
+        HLA-TAP1*02:01
+        HLA-TAP1*03:01
+        HLA-TAP1*04:01
+        HLA-TAP1*05:01
+        HLA-TAP1*06:01
     """
     species = (
         Parameter(species, "species")

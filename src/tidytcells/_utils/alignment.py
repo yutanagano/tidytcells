@@ -61,15 +61,17 @@ def get_is_valid_locus_multi_gene_fn(locus: str, gene: str) -> Callable[[str], b
     )
 
 
-def is_valid_functionality(
-    aa_dict: dict[str, dict[str, str]], candidate: str, enforce_functional: bool
-) -> bool:
-    return bool(not enforce_functional or aa_dict[candidate]["functionality"] in {"F", "[F]", "(F)"})
+def is_valid_functionality(allele_data: dict, enforce_functional: bool) -> bool:
+    return bool(not enforce_functional or allele_data.get("functionality") == "F")
+
+
+def has_sequence_data(allele_data: dict) -> bool:
+    return any(field != "functionality" for field in allele_data)
 
 
 def get_compatible_symbols(
     symbol: str,
-    aa_dict: dict[str, dict[str, str]],
+    allele_tree: dict[str, dict[str, dict]],
     gene: str,
     locus: str,
     enforce_functional: bool,
@@ -82,8 +84,9 @@ def get_compatible_symbols(
     ----------
     symbol
         Gene symbol to expand.
-    aa_dict
-        Dictionary of amino acid sequence details per symbol.
+    allele_tree
+        Nested dictionary of genes, alleles and their sequence details.
+        Only alleles with known sequence data are returned.
     gene
         Gene to check validity against.
     locus
@@ -96,91 +99,71 @@ def get_compatible_symbols(
     list[str]
         All alleles which are considered to be valid extensions of the gene symbol.
     """
-    if symbol in aa_dict:
-        if is_valid_functionality(aa_dict, symbol, enforce_functional):
+    if "*" in symbol:
+        gene_name, allele_designation = symbol.split("*")
+        allele_data = allele_tree.get(gene_name, {}).get(allele_designation)
+        if (
+            allele_data is not None
+            and has_sequence_data(allele_data)
+            and is_valid_functionality(allele_data, enforce_functional)
+        ):
             return [symbol]
         return []
 
     is_valid_locus_gene = get_is_valid_locus_gene_fn(locus, gene)
+    compatible_symbols = []
 
-    return [
-        candidate
-        for candidate in aa_dict
-        if is_valid_functionality(aa_dict, candidate, enforce_functional)
-        and is_valid_locus_gene(candidate)
-        and candidate.startswith(symbol)
-        and not (symbol[-1].isnumeric() and candidate[len(symbol)].isnumeric())
-        and not (
-            symbol[-1].isnumeric() and candidate[len(symbol)] == "P"
-        )  # do not add 'pseudogene'
-    ]
+    for gene_name, alleles in allele_tree.items():
+        if not gene_name.startswith(symbol):
+            continue
 
+        if symbol and symbol[-1].isnumeric() and len(gene_name) > len(symbol):
+            next_char = gene_name[len(symbol)]
+            if next_char.isnumeric() or next_char == "P":
+                continue  # do not match longer gene names or 'pseudogene'
 
-def _get_genes_to_alleles(alleles: Iterable[str]) -> dict[str, list[str]]:
-    """
-    Create mapping from gene to all its alleles.
+        if not is_valid_locus_gene(gene_name):
+            continue
 
-    Parameters
-    ----------
-    alleles
-        Iterable of allele symbols.
+        for allele_designation, allele_data in alleles.items():
+            if has_sequence_data(allele_data) and is_valid_functionality(
+                allele_data, enforce_functional
+            ):
+                compatible_symbols.append(f"{gene_name}*{allele_designation}")
 
-    Returns
-    -------
-    dict[str, list[str]]
-        Mapping from gene to all its alleles.
-    """
-    genes_to_alleles = {}
-
-    for allele in alleles:
-        gene = allele.rsplit("*")[0]
-
-        if gene not in genes_to_alleles:
-            genes_to_alleles[gene] = [allele]
-        else:
-            genes_to_alleles[gene].append(allele)
-
-    return genes_to_alleles
+    return compatible_symbols
 
 
-def collapse_aa_dict_per_gene(
+def collapse_alleles_with_same_aa(
     symbol_to_aa_dict: dict[str, dict[str, str]],
 ) -> dict[str, dict[str, str]]:
     """
-    Reduce the number of items in the sequence_aa dict by collapsing all alleles at the gene level
-    for any gene where all alleles have the same sequence (keep separate alleles if sequences differ).
+    Reduce the number of items in the sequence_aa dict by collapsing all alleles with identical
+    sequence information, regardless of gene. Each group is keyed by its sorted allele names
+    joined with ", " (a single allele keeps its own name).
 
     Parameters
     ----------
     symbol_to_aa_dict
-        Dictionary of amino acid sequence details per symbol.
+        Dictionary of amino acid sequence details per allele.
 
     Returns
     -------
     dict[str, dict[str, str]]
-        The reduced dictionary with alleles collapsed at the gene level where possible.
+        The reduced dictionary with one item per group of identical alleles.
     """
-    genes_to_alleles = _get_genes_to_alleles(symbol_to_aa_dict.keys())
-    genes_to_aa = {}
+    alleles_per_aa = {}
 
-    for gene in genes_to_alleles:
-        all_genes_same_aa = True
-        gene_aa_dict = None
+    for allele, aa_dict in symbol_to_aa_dict.items():
+        aa_key = tuple(sorted(aa_dict.items()))
 
-        for allele in genes_to_alleles[gene]:
-            if gene_aa_dict is None:
-                gene_aa_dict = symbol_to_aa_dict[allele]
-            else:
-                if gene_aa_dict != symbol_to_aa_dict[allele]:
-                    all_genes_same_aa = False
-
-        if all_genes_same_aa:
-            genes_to_aa[gene] = gene_aa_dict
+        if aa_key not in alleles_per_aa:
+            alleles_per_aa[aa_key] = [allele]
         else:
-            for allele in genes_to_alleles[gene]:
-                genes_to_aa[allele] = symbol_to_aa_dict[allele]
+            alleles_per_aa[aa_key].append(allele)
 
-    return genes_to_aa
+    return {", ".join(sorted(alleles)): symbol_to_aa_dict[alleles[0]]
+            for alleles in alleles_per_aa.values()}
 
 
 def _get_max_score_from_matches(
@@ -560,7 +543,10 @@ def get_best_v_alignment_for_region(
     best_offsets = []
     best_score = -1
 
-    for v_offset in range(v_conserved_idx_neg - len(seq) + 1, 0):
+    min_offset_v_region = -len(v_region)
+    min_offset_anchor = v_conserved_idx_neg - len(seq) + 1
+
+    for v_offset in range(max(min_offset_v_region, min_offset_anchor), 0):
         if v_anchor_is_valid(
             seq,
             v_region,
@@ -667,7 +653,7 @@ def get_conserved_c_idx(gene: str, v_gene_seqs_dict: dict[str, str]) -> int | No
     int | None
         The conserved 'C' index, or ``None`` if it cannot be determined.
     """
-    v_region = v_gene_seqs_dict["V-REGION"]
+    v_region = v_gene_seqs_dict["V-REGION-SHORT"]
     v_conserved_idx_neg = None
 
     if "FR3-IMGT" in v_gene_seqs_dict:
@@ -699,7 +685,7 @@ def align_v_regions(
     seq
         CDR3 sequence to be aligned.
     v_aa_dict
-        Dictionary of V gene sequence details (V-REGION) per allele/gene.
+        Dictionary of V gene sequence details (V-REGION-SHORT) per allele/gene.
     min_v_score
         Minimum overlap score required.
     mismatch_penalty
@@ -723,7 +709,7 @@ def align_v_regions(
         if v_conserved_idx_neg is not None:
             v_offsets, score = get_best_v_alignment_for_region(
                 seq,
-                gene_seqs_dict["V-REGION"],
+                gene_seqs_dict["V-REGION-SHORT"],
                 v_conserved_idx_neg,
                 allow_mismatches=allow_mismatches,
                 mismatch_penalty=mismatch_penalty,
@@ -731,7 +717,7 @@ def align_v_regions(
             cur_alignments = [
                 {
                     "gene": gene,
-                    "v_region": gene_seqs_dict["V-REGION"],
+                    "v_region_short": gene_seqs_dict["V-REGION-SHORT"],
                     "v_conserved_idx": v_conserved_idx_neg,
                     "v_offset": v_offset,
                     "score": score,

@@ -56,7 +56,7 @@ def get_alleles_list(species: str, gene_groups: Tuple[str]) -> dict:
         for gene_group in gene_groups
     ]
 
-    combined = dict()
+    combined = {}
     for alleles_dict in alleles_per_gene_group:
         combined.update(alleles_dict)
 
@@ -294,6 +294,34 @@ def add_j_motifs(j_aa_dict):
     return j_aa_dict
 
 
+def combine_symbols(valid_tree: dict, aa_dict: dict) -> dict:
+    combined = collections.defaultdict(dict)
+
+    for gene, alleles in valid_tree.items():
+        for allele, functionality in alleles.items():
+            combined[gene][allele] = {"functionality": functionality}
+
+    for allele_symbol, data in aa_dict.items():
+        gene, allele = allele_symbol.split("*")
+        if gene not in combined or allele not in combined[gene]:
+            raise ValueError(
+                f"{allele_symbol} has sequence data but is not a valid gene"
+            )
+
+        data = dict(data)
+        if "functionality" in data:
+            data["functionality"] = data["functionality"].strip("()[]")
+            if data["functionality"] != combined[gene][allele]["functionality"]:
+                raise ValueError(f"conflicting functionality for {allele_symbol}")
+
+        combined[gene][allele].update(data)
+
+    return {
+        gene: dict(sorted(alleles.items()))
+        for gene, alleles in sorted(combined.items())
+    }
+
+
 def get_genedb_release() -> str:
     response = requests.get(
         "https://www.imgt.org/download/GENE-DB/RELEASE",
@@ -301,6 +329,10 @@ def get_genedb_release() -> str:
     )
     response.raise_for_status()
     return response.text.strip()
+
+
+def get_genedb_provenance() -> dict:
+    return {"source": "IMGT", "resource": "IMGT/GENE-DB", "version":  get_genedb_release()}
 
 
 def save_as_json(data: dict, file_name: str) -> None:
@@ -408,36 +440,36 @@ def get_ig_hgnc_synonyms_data(valid_alleles: Collection[str]) -> dict:
     return _get_hcng_synonyms_data(genes, valid_alleles, exclude=alleles_without_locus)
 
 
-GREEK_NAMES = str.maketrans({"α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta"})
-
-
-def get_tr_legacy_synonyms_data(
-    species: str,
-    valid_genes: Collection[str],
-    mapping_path: Path = Path("scripts") / "data" / "mab_legacy_name_mapping.txt",
-) -> dict:
-    mapping = pd.read_csv(mapping_path, sep="\t", dtype=str)
-    mapping = mapping[mapping["IMGT gene species"] == species.replace("+", " ")]
-    synonyms = mapping.set_index("Legacy name")[["IMGT gene"]]
-
-    # Only keep synonyms that map to a valid gene or subgroup
-    subgroups = {gene.split("-")[0] for gene in valid_genes}
-    is_valid = synonyms["IMGT gene"].map(lambda x: x in valid_genes or x in subgroups)
-    for legacy, target in synonyms.loc[~is_valid, "IMGT gene"].items():
-        print(f"Skipping legacy name {species} {legacy}: {target} is not a valid gene or subgroup")
-    synonyms = synonyms[is_valid]
-
-    # Add spelled-out Greek variants, e.g. Vbeta8.1, and uppercase
-    spelled_out = synonyms.copy()
-    spelled_out.index = spelled_out.index.map(lambda x: x.translate(GREEK_NAMES))
-    synonyms = pd.concat([synonyms, spelled_out])
-    synonyms.index = synonyms.index.str.upper()
-    synonyms = synonyms[~synonyms.index.duplicated()]
-
-    # Remove any synonyms that are also names of other valid genes
-    genes_without_locus = {name[3:] for name in valid_genes}
-    synonyms = synonyms[
-        synonyms.index.map(lambda x: x not in valid_genes and x not in genes_without_locus)
-    ]
-
-    return synonyms["IMGT gene"].to_dict()
+# GREEK_NAMES = str.maketrans({"α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta"})
+#
+#
+# def get_tr_legacy_synonyms_data(
+#     species: str,
+#     valid_genes: Collection[str],
+#     mapping_path: Path = Path("scripts") / "data" / "mab_legacy_name_mapping.txt",
+# ) -> dict:
+#     mapping = pd.read_csv(mapping_path, sep="\t", dtype=str)
+#     mapping = mapping[mapping["IMGT gene species"] == species.replace("+", " ")]
+#     synonyms = mapping.set_index("Legacy name")[["IMGT gene"]]
+#
+#     # Only keep synonyms that map to a valid gene or subgroup
+#     subgroups = {gene.split("-")[0] for gene in valid_genes}
+#     is_valid = synonyms["IMGT gene"].map(lambda x: x in valid_genes or x in subgroups)
+#     for legacy, target in synonyms.loc[~is_valid, "IMGT gene"].items():
+#         print(f"Skipping legacy name {species} {legacy}: {target} is not a valid gene or subgroup")
+#     synonyms = synonyms[is_valid]
+#
+#     # Add spelled-out Greek variants, e.g. Vbeta8.1, and uppercase
+#     spelled_out = synonyms.copy()
+#     spelled_out.index = spelled_out.index.map(lambda x: x.translate(GREEK_NAMES))
+#     synonyms = pd.concat([synonyms, spelled_out])
+#     synonyms.index = synonyms.index.str.upper()
+#     synonyms = synonyms[~synonyms.index.duplicated()]
+#
+#     # Remove any synonyms that are also names of other valid genes
+#     genes_without_locus = {name[3:] for name in valid_genes}
+#     synonyms = synonyms[
+#         synonyms.index.map(lambda x: x not in valid_genes and x not in genes_without_locus)
+#     ]
+#
+#     return synonyms["IMGT gene"].to_dict()

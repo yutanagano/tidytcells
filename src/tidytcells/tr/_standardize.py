@@ -4,7 +4,7 @@ from tidytcells import _utils
 from tidytcells.result import ReceptorGene
 from tidytcells._utils import Parameter
 from tidytcells._standardized_gene_symbol import TrSymbolStandardizer
-from tidytcells._resources import SUPPORTED_TR_SPECIES_AND_THEIR_GENES
+from tidytcells._resources import TR_SYMBOLS_BY_SP_DB
 
 logger = logging.getLogger(__name__)
 
@@ -77,7 +77,7 @@ def standardize(
 
         >>> tt.tr.standardize("TRAV1-1*01").symbol
         'TRAV1-1*01'
-        >>> tt.tr.standardize("TRAV1-1").allele
+        >>> print(tt.tr.standardize("TRAV1-1").allele)
         None
         >>> tt.tr.standardize("TRAV1-1").gene
         'TRAV1-1'
@@ -136,8 +136,8 @@ def standardize(
         >>> result = tt.tr.standardize("TRAV15")
         >>> result.get_all_alleles(enforce_functional=True)
         []
-        >>> result.get_all_alleles(enforce_functional=True)
-        ['TRAV15*02', 'TRAV15*03', 'TRAV15*01']
+        >>> result.get_all_alleles(enforce_functional=False)
+        ['TRAV15*01', 'TRAV15*02', 'TRAV15*03']
 
         Utility method 'get_aa_sequences' can be used to retrieve known amino acid sequences per allele.
         Using sequence_type 'ALL' shows all available sequence data for each allele.
@@ -148,15 +148,10 @@ def standardize(
         >>> result.get_aa_sequences(sequence_type="CDR2")
         {'TRAV1-1*01': 'NALDGL'}
         >>> result = tt.tr.standardize("TRAJ15")
-        >>> result.get_aa_sequences(sequence_type="ALL")
-        {
-        'TRAJ15*01': {
-            'J-MOTIF': 'FGKG', 'J-REGION': 'NQAGTALIFGKGTTLSVSS', 'functionality': 'F'
-            },
-        'TRAJ15*02': {
-            'J-MOTIF': 'FGKG', 'J-REGION': 'NQAGTALIFGKGTHLSVSS', 'functionality': 'F'
-            }
-        }
+        >>> for allele, seqs in result.get_aa_sequences(sequence_type="ALL").items():
+        ...     print(allele, seqs["J-REGION"])
+        TRAJ15*01 NQAGTALIFGKGTTLSVSS
+        TRAJ15*02 NQAGTALIFGKGTHLSVSS
 
 
     .. topic:: Decision Logic
@@ -243,38 +238,35 @@ def standardize(
 
     species = _utils.clean_and_lowercase(species)
 
-    if species not in SUPPORTED_TR_SPECIES_AND_THEIR_GENES:
-        msg = _utils.unsupported_species_message(
-            species, SUPPORTED_TR_SPECIES_AND_THEIR_GENES.keys()
-        )
+    if species not in TR_SYMBOLS_BY_SP_DB:
+        msg = _utils.unsupported_species_message(species, TR_SYMBOLS_BY_SP_DB.keys())
         if log_failures:
             logger.warning(f"{msg} Skipping TR standardization.")
         return ReceptorGene(symbol, msg)
 
+    receptor_databases = TR_SYMBOLS_BY_SP_DB[species]
+
     receptor_database = config.get_receptor_database()
-    if receptor_database not in SUPPORTED_TR_SPECIES_AND_THEIR_GENES[species]:
+    if receptor_database not in receptor_databases:
         msg = _utils.unsupported_receptor_database_message(
             receptor_database,
             species,
-            SUPPORTED_TR_SPECIES_AND_THEIR_GENES[species].keys(),
+            receptor_databases.keys(),
         )
         if log_failures:
             logger.warning(f"{msg} Skipping TR standardization.")
         return ReceptorGene(symbol, msg)
 
-    valid_gene_dictionary = SUPPORTED_TR_SPECIES_AND_THEIR_GENES[species][
-        receptor_database
-    ]["genes"]
-    synonym_dictionary = SUPPORTED_TR_SPECIES_AND_THEIR_GENES[species][
-        receptor_database
-    ]["synonyms"]
+    valid_gene_dictionary = receptor_databases[receptor_database]["symbols"]
+    synonym_dictionary = receptor_databases[receptor_database].get("synonyms", {})
+    germline_database_info = receptor_databases[receptor_database]["provenance"]
 
     tr_standardizer = TrSymbolStandardizer(
         symbol,
         enforce_functional=enforce_functional,
         allow_subgroup=allow_subgroup,
         species=species,
-        germline_database=receptor_database,
+        germline_database_info=germline_database_info,
         valid_gene_dictionary=valid_gene_dictionary,
         synonym_dictionary=synonym_dictionary,
     )

@@ -68,8 +68,17 @@ def query(
 
         List all known *Mus musculus* TRAV genes that have at least one allele which is a non-functional ORF.
 
-        >>> tt.tr.query(species="musmusculus", precision="gene", functionality="ORF", contains_pattern="TRAV")
-        frozenset({'TRAV21/DV12', 'TRAV14D-1', 'TRAV13-3', 'TRAV9D-2', 'TRAV5D-4', 'TRAV12D-3', 'TRAV12-1', 'TRAV18', 'TRAV11D'})
+        >>> for gene in sorted(tt.tr.query(species="musmusculus", precision="gene", functionality="ORF", contains_pattern="TRAV")):
+        ...     print(gene)
+        TRAV11D
+        TRAV12-1
+        TRAV12D-3
+        TRAV13-3
+        TRAV14D-1
+        TRAV18
+        TRAV21/DV12
+        TRAV5D-4
+        TRAV9D-2
     """
     species = (
         Parameter(species, "species")

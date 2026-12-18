@@ -1,5 +1,6 @@
 import collections
 import io
+import json
 import re
 import urllib.request
 import zipfile
@@ -9,7 +10,6 @@ import pandas as pd
 
 import script_utility
 
-RELEASE_URL = "https://github.com/IEDB/MRO/releases/latest/download"
 
 # Only these species will be included
 SPECIES_NAMES = {
@@ -20,13 +20,18 @@ SPECIES_NAMES = {
     "pig": "susscrofa",
     "rat": "rattusnorvegicus",
     "rhesusmacaque": "macacamulatta",
-    # "crabeatingmacaque": "macacafascicularis", # to be added, waiting on MRO fix
+    "crabeatingmacaque": "macacafascicularis",
 }
 
 
 def main() -> None:
+    release = get_latest_release()
+    download_base = f"https://github.com/IEDB/MRO/releases/download/{release['tag_name']}"
+
     print("Fetching MRO data...")
-    molecules = load_molecules(fetch_protein_complexes(), fetch_molecule_export())
+    molecules = load_molecules(
+        fetch_protein_complexes(download_base), fetch_molecule_export(download_base)
+    )
     molecules["species"] = [get_species_name(taxon) for taxon in molecules["In Taxon"]]
 
     mapped_molecules = molecules[molecules["species"].notna()]
@@ -45,6 +50,12 @@ def main() -> None:
         for taxon, count in unmapped_taxa.items():
             print(f"  {taxon!r}: {count} rows")
 
+    provenance = {
+        "source": "MRO",
+        "resource": "MRO",
+        "version": release["tag_name"],
+    }
+
     for species, df in mapped_molecules.groupby("species"):
         print(f"Converting MRO data for {species}...")
 
@@ -56,7 +67,10 @@ def main() -> None:
 
         allele_synonyms = build_mro_synonyms(df)
 
-        script_utility.save_as_json(valid, f"{species}_mh_mro_valid_proteins.json")
+        script_utility.save_as_json(
+            {"provenance": provenance, "symbols": valid},
+            f"{species}_mh_mro_symbols.json",
+        )
         script_utility.save_as_json(
             allele_synonyms, f"{species}_mh_mro_synonyms_allele.json"
         )
@@ -69,14 +83,20 @@ def main() -> None:
             )
 
 
-def fetch_protein_complexes() -> pd.DataFrame:
-    return read_tsv(io.BytesIO(download(f"{RELEASE_URL}/mro-protein-complexes.tsv")))
+def get_latest_release() -> dict:
+    return json.loads(download("https://api.github.com/repos/IEDB/MRO/releases/latest"))
 
 
-def fetch_molecule_export() -> pd.DataFrame:
+def fetch_protein_complexes(download_base: str) -> pd.DataFrame:
+    return read_tsv(
+        io.BytesIO(download(f"{download_base}/mro-protein-complexes.tsv"))
+    )
+
+
+def fetch_molecule_export(download_base: str) -> pd.DataFrame:
     file_name = "molecule_export.tsv"
 
-    with zipfile.ZipFile(io.BytesIO(download(f"{RELEASE_URL}/iedb.zip"))) as archive:
+    with zipfile.ZipFile(io.BytesIO(download(f"{download_base}/iedb.zip"))) as archive:
         members = [m for m in archive.namelist() if Path(m).name == file_name]
         assert len(members) == 1, (
             f"Expected one {file_name} in iedb.zip, found {len(members)}"
@@ -136,15 +156,15 @@ def split_symbol(name: str) -> Tuple[str, List[str]]:
 
 
 def build_valid_symbols(names) -> dict:
-    tree = dict()
+    tree = {}
 
     for name in names:
         for chain in chain_terms(name):
             gene, fields = split_symbol(chain)
 
-            node = tree.setdefault(gene, dict())
+            node = tree.setdefault(gene, {})
             for field in fields:
-                node = node.setdefault(field, dict())
+                node = node.setdefault(field, {})
 
     return sort_tree(tree)
 
@@ -169,7 +189,7 @@ def build_mro_synonyms(df: pd.DataFrame) -> dict:
             if key != term.upper():
                 candidates[key].add(term)
 
-    synonyms = dict()
+    synonyms = {}
 
     for key, targets in sorted(candidates.items()):
         if len(targets) > 1:

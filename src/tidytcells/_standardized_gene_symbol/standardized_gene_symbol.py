@@ -14,15 +14,15 @@ class ReceptorGeneSymbolStandardizer(ABC):
         enforce_functional: bool,
         allow_subgroup: bool,
         species: str,
-        germline_database: str,
-        valid_gene_dictionary: dict[str, dict[str, str]],
+        germline_database_info: dict,
+        valid_gene_dictionary: dict[str, dict[str, dict]],
         synonym_dictionary: dict[str, str],
     ) -> None:
         self.original_symbol = symbol
         self.enforce_functional = enforce_functional
 
         self.species = species
-        self.germline_database = germline_database
+        self.germline_database_info = germline_database_info
 
         self._valid_gene_dictionary = valid_gene_dictionary
         self._valid_subgroups = {key.split("-")[0] for key in valid_gene_dictionary}
@@ -76,16 +76,16 @@ class ReceptorGeneSymbolStandardizer(ABC):
                 self.enforce_functional
                 and self._valid_gene_dictionary[self._gene_name][
                     self._allele_designation
-                ]
+                ].get("functionality")
                 != "F"
             ):
                 return "Nonfunctional allele"
 
             return None
 
-        if (
-            self.enforce_functional
-            and not "F" in self._valid_gene_dictionary[self._gene_name].values()
+        if self.enforce_functional and not any(
+            data.get("functionality") == "F"
+            for data in self._valid_gene_dictionary[self._gene_name].values()
         ):
             return "Gene has no functional alleles"
 
@@ -107,5 +107,5 @@ class ReceptorGeneSymbolStandardizer(ABC):
             gene_name=gene_name,
             subgroup_name=subgroup_name,
             species=self.species,
-            germline_database=self.germline_database,
+            germline_database=self.germline_database_info,
         )

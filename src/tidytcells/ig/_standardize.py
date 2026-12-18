@@ -4,7 +4,7 @@ from tidytcells import _utils
 from tidytcells._standardized_gene_symbol import IgSymbolStandardizer
 from tidytcells.result._receptor_gene import ReceptorGene
 from tidytcells._utils import Parameter
-from tidytcells._resources import SUPPORTED_IG_SPECIES_AND_THEIR_GENES
+from tidytcells._resources import IG_SYMBOLS_BY_SP_DB
 
 logger = logging.getLogger(__name__)
 
@@ -77,12 +77,12 @@ def standardize(
 
         >>> tt.ig.standardize("IGHV1-2*01").symbol
         'IGHV1-2*01'
-        >>> tt.ig.standardize("IGHV1-2").allele
+        >>> print(tt.ig.standardize("IGHV1-2").allele)
         None
         >>> tt.ig.standardize("IGHV1-2").gene
-        'IGHV1-12'
+        'IGHV1-2'
         >>> tt.ig.standardize("IGHV1-2").symbol
-        'IGHV1-12'
+        'IGHV1-2'
 
         Non-standardized input strings will intelligently be corrected to IMGT-compliant gene / allele symbols.
 
@@ -137,7 +137,7 @@ def standardize(
         >>> result.get_all_alleles(enforce_functional=True)
         []
         >>> result.get_all_alleles(enforce_functional=False)
-        ['IGHV1-67*02', 'IGHV1-67*03', 'IGHV1-67*01']
+        ['IGHV1-67*01', 'IGHV1-67*02', 'IGHV1-67*03']
 
         Utility method 'get_aa_sequences' can be used to retrieve known amino acid sequences per allele.
         Using sequence_type 'ALL' shows all available sequence data for each allele.
@@ -148,15 +148,10 @@ def standardize(
         >>> result.get_aa_sequences(sequence_type="CDR2")
         {'IGHV1-3*01': 'INAGNGNT'}
         >>> result = tt.ig.standardize("IGLJ3")
-        >>> result.get_aa_sequences(sequence_type="ALL")
-        {
-        'IGLJ3*01': {
-            'J-MOTIF': 'FGGG', 'J-REGION': 'VVFGGGTKLTVL', 'functionality': 'F'
-            },
-        'IGLJ3*02': {
-            'J-MOTIF': 'FGGG', 'J-REGION': 'WVFGGGTKLTVL', 'functionality': 'F'
-            }
-        }
+        >>> for allele, seqs in result.get_aa_sequences(sequence_type="ALL").items():
+        ...     print(allele, seqs["J-REGION"])
+        IGLJ3*01 VVFGGGTKLTVL
+        IGLJ3*02 WVFGGGTKLTVL
 
 
     .. topic:: Decision Logic
@@ -236,38 +231,35 @@ def standardize(
 
     species = _utils.clean_and_lowercase(species)
 
-    if species not in SUPPORTED_IG_SPECIES_AND_THEIR_GENES:
-        msg = _utils.unsupported_species_message(
-            species, SUPPORTED_IG_SPECIES_AND_THEIR_GENES.keys()
-        )
+    if species not in IG_SYMBOLS_BY_SP_DB:
+        msg = _utils.unsupported_species_message(species, IG_SYMBOLS_BY_SP_DB.keys())
         if log_failures:
             logger.warning(f"{msg} Skipping IG standardization.")
         return ReceptorGene(symbol, msg)
 
+    receptor_databases = IG_SYMBOLS_BY_SP_DB[species]
+
     receptor_database = config.get_receptor_database()
-    if receptor_database not in SUPPORTED_IG_SPECIES_AND_THEIR_GENES[species]:
+    if receptor_database not in receptor_databases:
         msg = _utils.unsupported_receptor_database_message(
             receptor_database,
             species,
-            SUPPORTED_IG_SPECIES_AND_THEIR_GENES[species].keys(),
+            receptor_databases.keys(),
         )
         if log_failures:
             logger.warning(f"{msg} Skipping IG standardization.")
         return ReceptorGene(symbol, msg)
 
-    valid_gene_dictionary = SUPPORTED_IG_SPECIES_AND_THEIR_GENES[species][
-        receptor_database
-    ]["genes"]
-    synonym_dictionary = SUPPORTED_IG_SPECIES_AND_THEIR_GENES[species][
-        receptor_database
-    ]["synonyms"]
+    valid_gene_dictionary = receptor_databases[receptor_database]["symbols"]
+    synonym_dictionary = receptor_databases[receptor_database].get("synonyms", {})
+    germline_database_info = receptor_databases[receptor_database]["provenance"]
 
     ig_standardizer = IgSymbolStandardizer(
         symbol,
         enforce_functional=enforce_functional,
         allow_subgroup=allow_subgroup,
         species=species,
-        germline_database=receptor_database,
+        germline_database_info=germline_database_info,
         valid_gene_dictionary=valid_gene_dictionary,
         synonym_dictionary=synonym_dictionary,
     )

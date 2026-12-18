@@ -61,12 +61,18 @@ def query(
         List all known variants for the human IG gene IGLJ1.
 
         >>> tt.ig.query(species="homosapiens", contains_pattern="IGLJ1")
-        frozenset({'IGL1*01'})
+        frozenset({'IGLJ1*01'})
 
         List all known IGLV genes that have at least one allele which is a non-functional ORF.
 
-        >>> tt.ig.query(species="homosapiens", precision="gene", functionality="ORF", contains_pattern="IGLV")
-        frozenset({'IGLV1-41', 'IGLV1-50', 'IGLV11-55', 'IGLV2-33', 'IGLV3-32', 'IGLV5-48', 'IGLV8/OR8-1'})
+        >>> for gene in sorted(tt.ig.query(species="homosapiens", precision="gene", functionality="ORF", contains_pattern="IGLV")):
+        ...     print(gene)
+        IGLV1-41
+        IGLV1-50
+        IGLV11-55
+        IGLV2-33
+        IGLV3-32
+        IGLV8/OR8-1
     """
     species = (
         Parameter(species, "species")
