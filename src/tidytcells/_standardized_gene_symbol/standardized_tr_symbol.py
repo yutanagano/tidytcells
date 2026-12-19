@@ -10,7 +10,7 @@ class TrSymbolParser:
     allele_designation: int
 
     def __init__(self, tr_symbol: str) -> None:
-        parse_attempt = re.match(r"^([A-Z0-9\-\.\(\)\/]+)(\*(\d+))?", tr_symbol)
+        parse_attempt = re.match(r"^([A-ZΑΒΓΔ0-9\-\.\(\)\/]+)(\*(\d+))?", tr_symbol)
 
         if parse_attempt:
             self.gene_name = parse_attempt.group(1)
@@ -48,6 +48,10 @@ class TrSymbolStandardizer(ReceptorGeneSymbolStandardizer):
             if self._has_valid_gene_name():
                 return
 
+        self._try_resolving_greek_character_j_genes()
+        if self._has_valid_gene_name():
+            return
+
         self._try_resolving_trdv_designation_from_trav_info()
         if self._has_valid_gene_name():
             return
@@ -67,6 +71,25 @@ class TrSymbolStandardizer(ReceptorGeneSymbolStandardizer):
         self._gene_name = re.sub(r"(?<!TR)(?<!\/)-?DV", "/DV", self._gene_name)
         self._gene_name = re.sub(r"(?<!\/)-?OR", "/OR", self._gene_name)
         self._gene_name = re.sub(r"(?<!\d)0+", "", self._gene_name)
+
+    def _try_resolving_greek_character_j_genes(self):
+        '''
+        Intentionally only for J genes:
+        mAb style nomenclature matches IMGT numbering (Jα12 = TRAJ12),
+        while for V genes numbering *mismatches* across mAb style nomenclatures.
+        V genes are instead resolved with synonyms.
+        '''
+        if not self._gene_name.startswith("TRJ"):
+            return
+
+        for greek_repr, single_char in _utils.GREEK_TO_CHAR.items():
+            if greek_repr in self._gene_name:
+                self._gene_name = self._gene_name.replace(greek_repr, single_char)
+                break
+
+        # Place locus before the J: TRJA to TRAJ
+        if self._gene_name[3] in ["A", "B", "G", "D"]:
+            self._gene_name = f"TR{self._gene_name[3]}J{self._gene_name[4:]}"
 
     def _try_resolving_trdv_designation_from_trav_info(self) -> None:
         if self._gene_name.startswith("TRAV") and "DV" not in self._gene_name:

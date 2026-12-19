@@ -2,7 +2,7 @@
     "provenance": {
         "source": "IMGT",
         "resource": "IMGT/GENE-DB",
-        "version": "202646-7"
+        "version": "202650-7"
     },
     "symbols": {
         "IGHA": {
@@ -7877,10 +7877,6 @@
         },
         "IGHV6-1": {
             "01": {
-                "functionality": "P",
-                "V-REGION": "EVKLVESRGGLMQPERSVILSCAASGCTVSDYWLAWVCQAPKKGLDGGGH*FFMVVVAPPMQTP*RSGLDITYSESIFRDSNP*RHHFDQVYMQHVME"
-            },
-            "02": {
                 "functionality": "P",
                 "V-REGION": "EVKLVESRGGLMQPERSVILSCAASGCTVSDYWLAWVCQAPKKGLDGGGH*FFMVVVAPPMQTP*RSGLDITYSESIFRDSNP*RHHFDQVYMQHVME"
             }

@@ -234,7 +234,7 @@ def standardize(
         >>> result.species
         'homosapiens'
         >>> result.germline_database
-        {'source': 'IMGT', 'resource': 'IMGT/GENE-DB', 'version': '202646-7'}
+        {'source': 'IMGT', 'resource': 'IMGT/GENE-DB', 'version': '202650-7'}
 
     .. topic:: Decision Logic
 

@@ -1,12 +1,20 @@
 import script_utility
+from pathlib import Path
 
 
 def main() -> None:
     print("Fetching TR allele data from IMGT...")
     valid_allele_data = script_utility.get_tr_alleles_list("Homo+sapiens")
 
-    print("Fetching TR symbol synonyms from HGNC...")
-    synonyms_data = script_utility.get_tr_synonyms_data(valid_allele_data)
+    print("Fetching TR symbol synonyms from HGNC and legacy mAb names...")
+    synonyms_data = {
+        **script_utility.get_tr_hgnc_synonyms_data(valid_allele_data),
+        **script_utility.get_curated_synonyms_data(
+            "Homo sapiens",
+            valid_allele_data,
+            Path("scripts") / "data" / "synonyms" / "curated_synonyms_homosapiens_tr.tsv"
+        ),
+    }
     script_utility.save_as_json(synonyms_data, "homosapiens_tr_synonyms.json")
 
     print("Fetching TR gene sequence data from IMGT...")

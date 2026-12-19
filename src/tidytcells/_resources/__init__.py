@@ -16,6 +16,7 @@ TR_SYMBOLS_BY_SP_DB = {
     "musmusculus": {
         "IMGT": {
             **load_json("musmusculus_tr_imgt_symbols.json"),
+            "synonyms": load_json("musmusculus_tr_synonyms.json"),
         },
     },
 }

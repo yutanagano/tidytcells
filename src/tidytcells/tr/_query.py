@@ -77,6 +77,8 @@ def query(
         TRAV14D-1
         TRAV18
         TRAV21/DV12
+        TRAV4-4/DV10
+        TRAV4N-4
         TRAV5D-4
         TRAV9D-2
     """
