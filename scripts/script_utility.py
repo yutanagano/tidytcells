@@ -515,7 +515,8 @@ def get_curated_synonyms_data(
     # In practice, this filters out multi-gene mappings, which we may want to support at a later point
     subgroups = {gene.split("-")[0] for gene in valid_genes}
     is_valid = mapping["IMGT"].map(lambda gene_str: gene_str in valid_genes or
-                                                     gene_str in subgroups)
+                                                    gene_str in subgroups or
+                                                    all(single_gene in valid_genes for single_gene in gene_str.split(', ')))
 
     for _, row in mapping.loc[~is_valid].iterrows():
         warnings.warn(f"Omitting {species} synonym {row['synonym']}: target {row['IMGT']} is not a valid gene or subgroup")

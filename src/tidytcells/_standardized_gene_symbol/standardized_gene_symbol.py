@@ -30,6 +30,9 @@ class ReceptorGeneSymbolStandardizer(ABC):
             key: value
             for key, value in synonym_dictionary.items()
             if value in valid_gene_dictionary or value in self._valid_subgroups
+               or (', ' in value and
+                   all(sub_value in valid_gene_dictionary for sub_value in value.split(', '))
+                   )
         }
 
         self._gene_name, self._allele_designation = self._parse_symbol(symbol)
@@ -55,6 +58,10 @@ class ReceptorGeneSymbolStandardizer(ABC):
         return False
 
     def get_reason_why_invalid(self) -> str | None:
+        if ', ' in self._gene_name:
+            self._allele_designation = None
+            return f"Symbol is ambiguous and maps to multiple genes: {self._gene_name}"
+
         if not self._gene_name in self._valid_gene_dictionary:
             if self._gene_name in self._valid_subgroups:
                 if self._allow_subgroup:
@@ -92,13 +99,20 @@ class ReceptorGeneSymbolStandardizer(ABC):
         return None
 
     def _compile_result(self) -> None:
-        gene_name = (
-            self._gene_name if self._gene_name in self._valid_gene_dictionary else None
-        )
-        subgroup_name = self._gene_name.split("-")[0]
-        subgroup_name = (
-            subgroup_name if subgroup_name in self._valid_subgroups else None
-        )
+        if ', ' in self._gene_name:
+            if all(
+                    single_gene in self._valid_gene_dictionary for single_gene in self._gene_name.split(', ')
+            ):
+                gene_name = self._gene_name
+                subgroup_name = None
+        else:
+            gene_name = (
+                self._gene_name if self._gene_name in self._valid_gene_dictionary else None
+            )
+            subgroup_name = self._gene_name.split("-")[0]
+            subgroup_name = (
+                subgroup_name if subgroup_name in self._valid_subgroups else None
+            )
 
         self.result = ReceptorGene(
             original_input=self.original_symbol,

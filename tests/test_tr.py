@@ -220,6 +220,7 @@ class TestStandardize:
             (" Vβ 8.1 ", "homosapiens", True, "TRBV12-3"),
             ("Vβ8.9", "homosapiens", True, None),
             ("Vβ13.1", "homosapiens", True, None),
+            ("VΒ5.2", "homosapiens", True, None),
         ),
     )
     def test_resolve_legacy_mab_names(self, symbol, species, allow_subgroup, expected):
@@ -230,6 +231,16 @@ class TestStandardize:
             pass
 
         assert result.symbol == expected
+
+    def test_ambiguous_synonym(self, caplog):
+        result = tr.standardize(symbol="VΒ5.2", species="homosapiens")
+        assert "Symbol is ambiguous and maps to multiple genes" in caplog.text
+        assert "Symbol is ambiguous and maps to multiple genes" in result.error
+        assert result.symbol is None
+        assert result.attempted_fix == "TRBV5-5, TRBV5-6"
+        assert not result.is_standardized
+        assert result.species == "homosapiens"
+
 
     @pytest.mark.parametrize(
         ("symbol", "species", "allow_subgroup", "expected"),
