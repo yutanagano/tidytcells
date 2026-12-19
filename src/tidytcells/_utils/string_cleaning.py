@@ -1,3 +1,12 @@
+GREEK_TO_CHAR = {"Α": "A",
+                 "Β": "B",
+                 "Γ": "G",
+                 "Δ": "D",
+                 "ALPHA": "A",
+                 "BETA": "B",
+                 "GAMMA": "G",
+                 "DELTA": "D"}
+
 def clean_and_lowercase(string: str) -> str:
     string = remove_whitespace_and_pollutants(string)
     return string.lower()

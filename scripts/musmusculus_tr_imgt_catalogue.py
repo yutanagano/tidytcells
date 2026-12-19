@@ -1,4 +1,5 @@
 import script_utility
+from pathlib import Path
 
 
 def main() -> None:
@@ -6,9 +7,10 @@ def main() -> None:
     valid_allele_data = script_utility.get_tr_alleles_list("Mus+musculus")
 
     print("Fetching TR symbol synonyms from legacy mAb names...")
-    synonyms_data = script_utility.get_tr_mab_legacy_synonyms_data(
+    synonyms_data = script_utility.get_curated_synonyms_data(
         "Mus musculus",
-        valid_allele_data
+        valid_allele_data,
+        Path("scripts") / "data" / "synonyms" / "curated_synonyms_musmusculus_tr.tsv"
     )
     script_utility.save_as_json(synonyms_data, "musmusculus_tr_synonyms.json")
 

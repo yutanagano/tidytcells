@@ -210,19 +210,36 @@ class TestStandardize:
             ("Jα18", "homosapiens", True, "TRAJ18"),
             ("Jγ1.2", "homosapiens", True, "TRGJP"),
             ("Vα3.2", "musmusculus", True, "TRAV9N-3"),
-            ("Vβ2", "homosapiens", True, "TRBV20"),
+            ("Vβ2", "homosapiens", True, "TRBV20-1"),
             ("Vβ2", "musmusculus", True, "TRBV1"),
             ("Vα7.2", "musmusculus", True, None),
-            ("Vβ2", "homosapiens", False, None),
+            ("Vβ12", "homosapiens", True, "TRBV10"),
+            ("Vβ12", "homosapiens", False, None),
+            ("Vβ12*01", "homosapiens", True, None),
             ("Vβ8.1*01", "homosapiens", True, "TRBV12-3*01"),
-            ("Vβ2*01", "homosapiens", True, None),
             (" Vβ 8.1 ", "homosapiens", True, "TRBV12-3"),
-            ("VB8.1", "homosapiens", True, None),
             ("Vβ8.9", "homosapiens", True, None),
             ("Vβ13.1", "homosapiens", True, None),
         ),
     )
     def test_resolve_legacy_mab_names(self, symbol, species, allow_subgroup, expected):
+        result = tr.standardize(
+            symbol=symbol, species=species, allow_subgroup=allow_subgroup
+        )
+        if result.symbol != expected:
+            pass
+
+        assert result.symbol == expected
+
+    @pytest.mark.parametrize(
+        ("symbol", "species", "allow_subgroup", "expected"),
+        (
+            ("Jα12", "homosapiens", True, "TRAJ12"),
+            ("Jalpha12", "homosapiens", True, "TRAJ12"),
+            (" J Alpha 12", "homosapiens", True, "TRAJ12"),
+        ),
+    )
+    def test_resolve_greek_in_j_gene(self, symbol, species, allow_subgroup, expected):
         result = tr.standardize(
             symbol=symbol, species=species, allow_subgroup=allow_subgroup
         )
@@ -291,7 +308,7 @@ class TestStandardizeHomoSapiens:
             ("TRAV12-4", [], True, "musmusculus"),
             (
                 "TRAV12-4",
-                ["TRAV12-4*01", "TRAV12-4*02", "TRAV12-4*03"],
+                ["TRAV12-4*01", "TRAV12-4*02", "TRAV12-4*03", "TRAV12-4*04"],
                 False,
                 "musmusculus",
             ),
@@ -389,7 +406,7 @@ class TestQuery:
         (
             ("homosapiens", "allele", 601, "TRAJ8*02", "TRAJ8"),
             ("homosapiens", "gene", 251, "TRAJ8", "TRAJ8*02"),
-            ("musmusculus", "allele", 556, "TRAJ4*01", "TRAJ4"),
+            ("musmusculus", "allele", 612, "TRAJ4*01", "TRAJ4"),
             ("musmusculus", "gene", 273, "TRAJ4", "TRAJ4*01"),
         ),
     )
@@ -441,8 +458,8 @@ class TestQuery:
             ("homosapiens", "gene", "F", 187, "TRBJ2-7", "TRBV12-1"),
             ("homosapiens", "allele", "NF", 166, "TRAV35*03", "TRAV35*01"),
             ("homosapiens", "gene", "NF", 85, "TRAV35", "TRAJ30"),
-            ("musmusculus", "gene", "P", 59, "TRGC3", "TRDV5"),
-            ("musmusculus", "allele", "ORF", 24, "TRBV24*03", "TRBV24*01"),
+            ("musmusculus", "gene", "P", 60, "TRGC3", "TRDV5"),
+            ("musmusculus", "allele", "ORF", 28, "TRBV24*03", "TRBV24*01"),
         ),
     )
     def test_query_functionality(

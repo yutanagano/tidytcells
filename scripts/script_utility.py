@@ -1,3 +1,5 @@
+import warnings
+
 from bs4 import BeautifulSoup
 import collections
 import itertools
@@ -460,44 +462,66 @@ GREEK_TO_NAME = str.maketrans({"α": "alpha", "β": "beta", "γ": "gamma", "δ":
 GREEK_TO_CHARACTER = str.maketrans({k: v[0] for k, v in GREEK_TO_NAME.items()})
 
 
-def get_tr_mab_legacy_synonyms_data(
-    species: str,
-    valid_alleles: Collection[str],
-    mapping_path: Path = Path("scripts") / "data" / "tr_mab_legacy_name_mapping.txt",
+def get_greek_style_synonyms_data(
+    mapping: pd.DataFrame,
 ) -> dict:
-    valid_genes = valid_alleles.keys()
-
-    species_cleaned = species.replace("+", "").replace(" ", "").lower()
-
-    mapping = pd.read_csv(mapping_path, sep="\t", dtype=str)
-    mapping = mapping[mapping["IMGT gene species"] == species_cleaned]
-    synonyms = mapping.set_index("Legacy name")[["IMGT gene"]]
-
-    # Only keep synonyms that map to a valid gene or subgroup
-    subgroups = {gene.split("-")[0] for gene in valid_genes}
-
-    is_valid = synonyms["IMGT gene"].map(lambda gene_str: gene_str in valid_genes or
-                                                          gene_str in subgroups)
-
-    # todo: This version includes comma-separated lists of multiple genes
-    #  Other changes would be needed to accomodate this
-    # is_valid = synonyms["IMGT gene"].map(lambda gene_str: gene_str in valid_genes or
-    #                                                       gene_str in subgroups or
-    #                                                       all([single_gene in valid_genes
-    #                                                            for single_gene in gene_str.split(", ")]))
-    for legacy, target in synonyms.loc[~is_valid, "IMGT gene"].items():
-        print(f"Skipping legacy name {species} {legacy}: {target} is not a valid gene or subgroup")
-    synonyms = synonyms[is_valid]
+    '''
+    This function processes specifically the greek character-style curated synonyms.
+    It creates three variants of the synonym:
+    - Using the greek character (VΔxxx)
+    - Spelling out the greek character name (VDELTAxxx)
+    - Using the latin character (VDxxx)
+    '''
+    mapping = mapping[mapping["synonym type"] == "greek"]
+    synonyms = mapping.set_index("synonym")[["IMGT"]]
 
     # # Add alternative spelling variants, e.g. Vbeta8.1 or Vb8.1, and uppercase
     variants = {}
-    for legacy, gene in synonyms["IMGT gene"].items():
+    for legacy, gene in synonyms["IMGT"].items():
         for name in (legacy, legacy.translate(GREEK_TO_NAME), legacy.translate(GREEK_TO_CHARACTER)):
             name = name.upper()
             if variants.get(name, gene) != gene:
-                raise ValueError(f"Conflicting {species} synonym {name}: {variants[name]} vs {gene}")
+                raise ValueError(f"Conflicting synonym {name}: {variants[name]} vs {gene}")
             variants[name] = gene
 
-    return _remove_valid_receptor_gene_collisions(variants, valid_genes)
+    return variants
+
+
+
+def get_direct_mapping_synonyms_data(
+    mapping: pd.DataFrame,
+) -> dict:
+    '''
+    This function processes direct mapping synonyms.
+    The synonym names are only translated to upper case.
+    '''
+    mapping = mapping[mapping["synonym type"] == "direct"]
+    mapping["synonym"].str.upper()
+
+    return mapping.set_index("synonym")["IMGT"].to_dict()
+
+def get_curated_synonyms_data(
+            species: str,
+            valid_alleles: Collection[str],
+            mapping_path: Path,
+    ) -> dict:
+    valid_genes = valid_alleles.keys()
+
+    species_cleaned = species.replace("+", "").replace(" ", "").lower()
+    mapping = pd.read_csv(mapping_path, sep="\t", dtype=str)
+    mapping = mapping[mapping["species"] == species_cleaned]
+
+    # Only keep valid IMGT names as synonym targets
+    # In practice, this filters out multi-gene mappings, which we may want to support at a later point
+    subgroups = {gene.split("-")[0] for gene in valid_genes}
+    is_valid = mapping["IMGT"].map(lambda gene_str: gene_str in valid_genes or
+                                                     gene_str in subgroups)
+
+    for _, row in mapping.loc[~is_valid].iterrows():
+        warnings.warn(f"Omitting {species} synonym {row['synonym']}: target {row['IMGT']} is not a valid gene or subgroup")
+    mapping = mapping[is_valid]
+
+    synonyms = {**get_greek_style_synonyms_data(mapping),
+                **get_direct_mapping_synonyms_data(mapping)}
 
     return _remove_valid_receptor_gene_collisions(synonyms, valid_genes)
